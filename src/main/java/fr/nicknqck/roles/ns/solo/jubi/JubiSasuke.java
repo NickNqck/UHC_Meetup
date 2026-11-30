@@ -175,6 +175,7 @@ public class JubiSasuke extends JubiRoles implements IUncompatibleRole, RoleCust
         }
         @EventHandler
         private void onPowerUse(@NonNull final PowerActivateAfterCheckEvent event) {
+            if (event.getPlayer().getUniqueId().equals(getRole().getPlayer()))return;//Les pouvoirs de Sasuke lui-même sont ignorés
             final Location myLoc = getRole().getGamePlayer().getLastLocation();
             if (event.getPlayer().getWorld().equals(myLoc.getWorld())) {
                 final double distance = myLoc.distance(event.getPlayer().getLocation());
