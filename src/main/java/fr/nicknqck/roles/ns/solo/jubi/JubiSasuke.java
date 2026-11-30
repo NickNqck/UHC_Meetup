@@ -125,7 +125,7 @@ public class JubiSasuke extends JubiRoles implements IUncompatibleRole, RoleCust
     private void onGiveRole(@NonNull final RoleGiveEvent event) {
         if (!event.isEndGive())return;
         if (event.getGameState().getDeadRoles().contains(Roles.Itachi)) {
-            getGamePlayer().sendMessage("§cItachi§7 n'étant pas dans la partie, vous recevez les§c bonus§7 dû à son§c élimination§7.");
+            getGamePlayer().sendMessage("§cItachi§7 n'étant pas dans la partie, vous recevez les§c bonus§7 dus à son§c élimination§7.");
             onKillItachi();
         }
     }
