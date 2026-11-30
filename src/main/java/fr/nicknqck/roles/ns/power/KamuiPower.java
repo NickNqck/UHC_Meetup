@@ -40,7 +40,7 @@ public class KamuiPower extends ItemPower implements Listener{
         super("Kamui", null, new ItemBuilder(Material.NETHER_STAR).setName("§dKamui"), role,
                 "§7Vous ouvre un menu vous permettant d'accéder à§c deux pouvoirs§7:",
                 "",
-                "§dArimasu§7: Vous permet de rentrer dans la§c dimension Kamui§7 pendant une durée maximale de§c 5 minutes§7. (1x/5m)",
+                "§dArimasu§7: Vous permet de rentrer dans la§c dimension Kamui§7 pendant une durée maximale de§c 5 minutes§7. (1x/8m)",
                 "",
                 "§dSonohaka§7: Vous permet d'ouvrir un autre menu vous permettant de cibler un joueur,",
                 "§7La personne ciblée se verra téléportée dans la§c dimension Kamui§7 pendant§c 5 minutes§7. (1x/10m)"
@@ -121,7 +121,7 @@ public class KamuiPower extends ItemPower implements Listener{
             private ArimasuRunnable(GameState gameState, Arimasu arimasu) {
                 this.gameState = gameState;
                 this.arimasu = arimasu;
-                arimasu.getRole().getGamePlayer().getActionBarManager().addToActionBar("power.kamui.arimasu", "§bTemps restant dans le§d Kamui§b: §c3 minutes");
+                arimasu.getRole().getGamePlayer().getActionBarManager().addToActionBar("power.kamui.arimasu", "§bTemps restant dans le§d Kamui§b: §c5 minutes");
                 runTaskTimerAsynchronously(arimasu.getPlugin(), 0, 20);
             }
 
