@@ -257,11 +257,8 @@ public class Shino extends ShinobiRoles {
                     cancel();
                     return;
                 }
-                if (!this.target.check()) {
-                    cancel();
-                    return;
-                }
-                if (!this.power.getRole().getGamePlayer().check()) {
+                if (!this.target.check() || !this.power.getRole().getGamePlayer().check()) {
+                    this.power.getRole().getGamePlayer().getActionBarManager().removeInActionBar("shina.tracker"+this.id);
                     cancel();
                     return;
                 }
