@@ -410,7 +410,10 @@ public class KabutoSolo extends NSSoloRoles implements IUncompatibleRole {
                     cancel();
                     return;
                 }
-                if (this.edoTenseiPower.edoTenseis.isEmpty())return;
+                if (this.edoTenseiPower.edoTenseis.isEmpty()) {
+                    this.edoTenseiPower.getRole().getGamePlayer().getActionBarManager().removeInActionBar("kabutosolo.edo");
+                    return;
+                }
                 final List<RoleBase> roles = new ArrayList<>(this.edoTenseiPower.edoTenseis.values());
                 final StringBuilder toShow = new StringBuilder();
                 for (RoleBase role : roles) {
@@ -419,7 +422,10 @@ public class KabutoSolo extends NSSoloRoles implements IUncompatibleRole {
                     toShow.append(Loc.getDirectionMate(this.edoTenseiPower.getRole().getGamePlayer(), role.getGamePlayer(), true))
                             .append("§7 | ");
                 }
-                if (toShow.length() < 5)return;
+                if (toShow.length() < 5) {
+                    this.edoTenseiPower.getRole().getGamePlayer().getActionBarManager().removeInActionBar("kabutosolo.edo");
+                    return;
+                }
                 this.edoTenseiPower.getRole().getGamePlayer().getActionBarManager().updateActionBar("kabutosolo.edo", toShow.substring(0, toShow.length()-5));
             }
         }
@@ -433,10 +439,10 @@ public class KabutoSolo extends NSSoloRoles implements IUncompatibleRole {
                 super("§5ADN", null, edoTenseiPower.getRole(),
                         "§7En restant proche des§c cadavres§7 vous pouvez récupérer leurs§c adn§7.",
                         "",
-                        "§7Vous pourrez observer des§c particules§7 émanent des§c cadavres§7.",
+                        "§7Vous pourrez observer des§c particules§7 émanant des§c cadavres§7.",
                         "§7",
                         "§7En récupérant l'§cadn§7 des différents§c joueurs§7, vous pourrez utiliser l'§5Edo Tensei§7 sur eux",
-                        "§7sans être vous même leurs tueurs."
+                        "§7sans être vous-même leur tueur."
                 );
                 this.edoTenseiPower = edoTenseiPower;
                 new ADNTakeRunnable(this).runTaskTimerAsynchronously(getPlugin(), 0, 20);
