@@ -83,13 +83,12 @@ public class Gaudween extends RoyaumeBase {
                     if (gamePlayer != null && !target.getUniqueId().equals(player.getUniqueId())) {
                         if (gamePlayer.check()) {
                             if (gamePlayer.getRole() instanceof IGotReputation) {
-                                if (getRole() instanceof IGotReputation) {
-                                    if (((IGotReputation) gamePlayer.getRole()).getReputation() <= ((IGotReputation) getRole()).getReputation()) {
-                                        ((IGotReputation) gamePlayer.getRole()).setReputation(((IGotReputation) gamePlayer.getRole()).getReputation()+1);
-                                    }
-                                } else {
-                                    ((IGotReputation) gamePlayer.getRole()).setReputation(((IGotReputation) gamePlayer.getRole()).getReputation()+1);
+                                if (getRole() instanceof IGotReputation
+                                        && ((IGotReputation) gamePlayer.getRole()).getReputation() > ((IGotReputation) getRole()).getReputation()) {
+                                    player.sendMessage("§c"+gamePlayer.getPlayerName()+"§7 a plus de§a réputation§7 que vous, il ne gagne rien.");
+                                    return true;
                                 }
+                                ((IGotReputation) gamePlayer.getRole()).setReputation(((IGotReputation) gamePlayer.getRole()).getReputation()+1);
                                 player.sendMessage("§7Vous avez§a augmenté§7 la§c réputation§7 de§c "+gamePlayer.getPlayerName());
                                 new PrecheRunnable(this, gamePlayer).runTaskTimerAsynchronously(getPlugin(), 0 ,20);
                                 return true;
