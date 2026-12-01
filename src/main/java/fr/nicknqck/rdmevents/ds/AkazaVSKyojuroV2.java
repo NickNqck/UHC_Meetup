@@ -132,6 +132,31 @@ public class AkazaVSKyojuroV2 extends Event implements Listener {
             realEnd = true;
         }
     }
+    @SuppressWarnings("deprecation")
+    private void onTimeUp() {
+        if (realEnd)return;
+        this.endEvent = true;
+        this.realEnd = true;
+        final String title = "§cLe combat est fini";
+        final String subTitle = "§7Temps écoulé : aucun gagnant";
+        if (this.akaza != null && originalAkazaLocation != null) {
+            final Player akaza = Bukkit.getPlayer(this.akaza.getPlayer());
+            if (akaza != null) {
+                akaza.teleport(originalAkazaLocation);
+                akaza.sendTitle(title, subTitle);
+                originalAkazaLocation = null;
+            }
+        }
+        if (this.kyojuro != null && originalKyojuroLocation != null) {
+            final Player kyojuro = Bukkit.getPlayer(this.kyojuro.getPlayer());
+            if (kyojuro != null) {
+                kyojuro.teleport(originalKyojuroLocation);
+                kyojuro.sendTitle(title, subTitle);
+                originalKyojuroLocation = null;
+            }
+        }
+        Bukkit.broadcastMessage("Fin de l'évènement "+getName()+"§r : temps écoulé, aucun gagnant");
+    }
     private boolean isLocationNull() {
         return originalAkazaLocation == null && originalKyojuroLocation == null;
     }
@@ -274,7 +299,7 @@ public class AkazaVSKyojuroV2 extends Event implements Listener {
         private final KyojuroV2 kyojuro;
         private final AkazaVSKyojuroV2 akazaVSKyojuroV2;
         private final GameState gameState;
-        private int battleTime = 0;
+        private int battleTime = 60*5;
 
         private CombatRunnable(AkazaVSKyojuroV2 akazaVSKyojuroV2) {
             this.akazaVSKyojuroV2 = akazaVSKyojuroV2;
@@ -315,12 +340,17 @@ public class AkazaVSKyojuroV2 extends Event implements Listener {
             if (kyojuro != null) {
                 NMSPacket.sendActionBar(kyojuro, "§bTemps de§c combat§b restant: §c"+ StringUtils.secondsTowardsBeautiful(battleTime));
             }
-            battleTime++;
             if (this.akazaVSKyojuroV2.realEnd) {
                 cancel();
                 return;
             }
             this.akazaVSKyojuroV2.detectWhoWin();
+            if (!this.akazaVSKyojuroV2.realEnd && battleTime <= 0) {
+                this.akazaVSKyojuroV2.onTimeUp();
+                cancel();
+                return;
+            }
+            battleTime--;
 
         }
     }
