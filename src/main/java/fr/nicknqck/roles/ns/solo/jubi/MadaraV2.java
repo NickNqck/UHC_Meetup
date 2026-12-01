@@ -138,7 +138,7 @@ public class MadaraV2 extends JubiRoles {
                     "§8 -§c Shinra Tensei§7: Vous permet de repousser toutes les entités autour de vous. (1x/5m)",
                     "",
                     "§8 -§c Météorite§7: Au bout de§c 10 secondes§7 après avoir déclenché le pouvoir,",
-                    "§7toutes les personnes étant à moins de§c 50 blocs§7 du point d'impact tomberont à§c 1/2❤§7 (sauf vous). (1x/partie)");
+                    "§7toutes les personnes étant à moins de§c 30 blocs§7 du point d'impact tomberont à§c 1/2❤§7 (sauf vous). (1x/partie)");
             setShowCdInDesc(false);
             EventUtils.registerRoleEvent(this);
 
