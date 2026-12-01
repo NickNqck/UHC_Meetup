@@ -123,7 +123,7 @@ public class Nakime extends DemonsRoles {
 		owner.sendMessage("§7Entrée dans la cage !");
 		LocPlayer loc = new LocPlayer(Main.getInstance().getWorldManager().getNakimeWorld());
 		for (Player p : Loc.getNearbyPlayersExcept(owner, 20)) {
-			owner.sendMessage("§7§l"+p.getName()+"§7 est entrée dans votre§c cage§7 !");
+			owner.sendMessage("§7§l"+p.getName()+"§7 est entré(e) dans votre§c cage§7 !");
 			inCage.add(p);
 			p.teleport(loc.getRandomPositionStart());
 		}
@@ -202,7 +202,7 @@ public class Nakime extends DemonsRoles {
 			if (p.getWorld().getName().equalsIgnoreCase("nakime")) {
 				GameListener.RandomTp(p, Main.getInstance().getWorldManager().getGameWorld());
 				p.sendMessage("§7Vous avez été éjecté de la§c cage de Nakime");
-				owner.sendMessage(p.getName()+"§7 est sortie de votre cage");
+				owner.sendMessage(p.getName()+"§7 est sorti(e) de votre cage");
 			}
 		}
 		setResi(0);
