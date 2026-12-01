@@ -154,7 +154,7 @@ public class PersonalScoreboard {
     			int time = Border.getTempReduction()-this.gameState.getInGameTime();
 				objectiveSign.setLine(7, premsg+"§fBordure: §c"+StringUtils.secondsTowardsBeautifulinScoreboard(time));
     		} else {
-    			objectiveSign.setLine(7, premsg+"§fBordure:§c Activé");
+    			objectiveSign.setLine(7, premsg+"§fBordure:§c Activée");
     		}
     		if (this.gameState.nightTime) {
     			objectiveSign.setLine(8, premsg+"§9Nuit§r: "+StringUtils.secondsTowardsBeautifulinScoreboard(this.gameState.getDayTimer()));

@@ -168,7 +168,7 @@ public class Hiruzen extends HShinobiRoles implements Listener {
     private static final class CouleDeBoue extends ItemPower {
 
         public CouleDeBoue(@NonNull RoleBase role) {
-            super("§6Doton: coulé de boue", new Cooldown(60*8), new ItemBuilder(Material.NETHER_STAR).setName("§6Doton: Coulé de boue"), role,
+            super("§6Doton: Coulée de boue", new Cooldown(60*8), new ItemBuilder(Material.NETHER_STAR).setName("§6Doton: Coulée de boue"), role,
                     "§7Crée une§c zone fixe§7 de§c 15x15§7, tous les joueurs à l'intérieur sauf vous",
                     "§7obtiendront l'effet§c Slowness II§7.",
                     "",
@@ -213,7 +213,7 @@ public class Hiruzen extends HShinobiRoles implements Listener {
                 }
                 @NonNull
                 final Player owner = this.couleDeBoue.getRole().getGamePlayer().getPlayer();
-                this.couleDeBoue.getRole().getGamePlayer().getActionBarManager().updateActionBar("hiruzen.boue", "§bDoton: coulé de boue:§c "+ StringUtils.secondsTowardsBeautiful(this.timeLeft));
+                this.couleDeBoue.getRole().getGamePlayer().getActionBarManager().updateActionBar("hiruzen.boue", "§bDoton: Coulée de boue:§c "+ StringUtils.secondsTowardsBeautiful(this.timeLeft));
                 final List<Player> list = new ArrayList<>(this.centerLocation.getWorld().getPlayers());
                 for (Player player : list) {
                     if (player.getUniqueId().equals(owner.getUniqueId())) continue;

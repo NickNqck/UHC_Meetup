@@ -74,7 +74,7 @@ public class Shikamaru extends HShinobiRoles {
         AutomaticDesc desc = new AutomaticDesc(this).setItems(new TripleMap<>(
                 new HoverEvent(HoverEvent.Action.SHOW_TEXT, new BaseComponent[]{new TextComponent(
                 "§7Permet d'ouvrir un menu vous permettant de choisir un§c joueur§7 étant à moins de§c 25 blocs§7 (portée augmentée de§c 10 blocs§7 s'il fait§c nuit§7),\n§7Ce joueur ainsi que vous serez§a stun§7 pendant§c 10 secondes§7.\n\n"
-                +"§7Vous et le joueur§a stun§7 pourrez vous faire§c frappez§7 pendant le temp du§a stun§7.\n\n"
+                +"§7Vous et le joueur§a stun§7 pourrez vous faire§c frapper§7 pendant le temps du§a stun§7.\n\n"
                 +"§7Si au moment de choisir le joueur vous faites un§c clic droit§7 vous infligerez au joueur visé§c 1/2❤§7 toutes les§c 2 secondes§7.")}),
                 "§aStun",
                 60*5
@@ -82,7 +82,7 @@ public class Shikamaru extends HShinobiRoles {
         new TripleMap<>(
                 new HoverEvent(HoverEvent.Action.SHOW_TEXT, new BaseComponent[]{new TextComponent(
                         "§7Vous permet de§a stun§7 toutes les personnes autour de vous dans un rayon de§c 15 blocs§7.\n\n"
-                        +"§7Les joueurs touchés par votre§a stun§7 pourront être§c frappez§7."
+                        +"§7Les joueurs touchés par votre§a stun§7 pourront être§c frappés§7."
                 )}),
                 "§aZone d'ombre",
                 60*5

@@ -281,7 +281,7 @@ public class MadaraV2 extends JubiRoles {
         private static class Meteorite extends Power {
 
             public Meteorite(@NonNull RoleBase role) {
-                super("Meteorite", null, role);
+                super("Météorite", null, role);
                 setShowInDesc(false);
                 setMaxUse(1);
             }

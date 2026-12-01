@@ -83,13 +83,13 @@ public class InventoryConfig implements Listener {
                     if (Main.getInstance().getGameConfig().getStuffConfig().getSharpness() != 5) {
                         Main.getInstance().getGameConfig().getStuffConfig().setSharpness(Main.getInstance().getGameConfig().getStuffConfig().getSharpness()+1);
                     } else {
-                        player.sendMessage("Vous avez déjà atteint la limite de sharpness maximal");
+                        player.sendMessage("Vous avez déjà atteint la limite de sharpness maximale");
                     }
                 } else if (action.equals(InventoryAction.PICKUP_HALF)) {
                     if (Main.getInstance().getGameConfig().getStuffConfig().getSharpness() != 1) {
                         Main.getInstance().getGameConfig().getStuffConfig().setSharpness(Main.getInstance().getGameConfig().getStuffConfig().getSharpness()-1);
                     } else {
-                        player.sendMessage("Vous avez déjà atteint la limite de sharpness minimal");
+                        player.sendMessage("Vous avez déjà atteint la limite de sharpness minimale");
                     }
                 }
             }
@@ -119,7 +119,7 @@ public class InventoryConfig implements Listener {
                     if (Main.getInstance().getGameConfig().getStuffConfig().getPower() != 1) {
                         Main.getInstance().getGameConfig().getStuffConfig().setPower(Main.getInstance().getGameConfig().getStuffConfig().getPower()-1);
                     } else {
-                        player.sendMessage("Vous avez déjà atteint la limite minimal de power");
+                        player.sendMessage("Vous avez déjà atteint la limite minimale de power");
                     }
                 }
 
@@ -150,7 +150,7 @@ public class InventoryConfig implements Listener {
                     if (Main.getInstance().getGameConfig().getStuffConfig().getEau() != 1) {
                         Main.getInstance().getGameConfig().getStuffConfig().setEau(Main.getInstance().getGameConfig().getStuffConfig().getEau()-1);
                     } else {
-                        player.sendMessage("Vous avez déjà atteint la limite minimal de seau d'eau");
+                        player.sendMessage("Vous avez déjà atteint la limite minimale de seau d'eau");
                     }
                 }
 
@@ -166,7 +166,7 @@ public class InventoryConfig implements Listener {
                     if (Main.getInstance().getGameConfig().getStuffConfig().getLave() != 0) {
                         Main.getInstance().getGameConfig().getStuffConfig().setLave(Main.getInstance().getGameConfig().getStuffConfig().getLave()-1);
                     } else {
-                        player.sendMessage("Vous avez déjà atteint la limite minimal de seau de lave");
+                        player.sendMessage("Vous avez déjà atteint la limite minimale de seau de lave");
                     }
                 }
             }

@@ -107,7 +107,7 @@ public abstract class PortesRoles extends HShinobiRoles implements Listener {
     static class SixPortesPower extends ItemPower {
         private final PortesRoles role;
         protected SixPortesPower(PortesRoles role) {
-            super("§aSix Porte", new Cooldown(180), new ItemBuilder(Material.NETHER_STAR).setName("§aSix Porte"), role);
+            super("§aSixième Porte", new Cooldown(180), new ItemBuilder(Material.NETHER_STAR).setName("§aSixième Porte"), role);
             this.role = role;
         }
 

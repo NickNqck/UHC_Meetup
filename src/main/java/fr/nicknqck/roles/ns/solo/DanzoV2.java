@@ -272,7 +272,7 @@ public class DanzoV2 extends NSSoloRoles implements Listener {
             super("Izanagi Offensif", new Cooldown(60*3), new ItemBuilder(Material.NETHER_STAR).setName("§cIzanagi (Offensif)"), role,
                     "§7En visant un joueur et en échange de§c 1/2❤ permanent§7, vous permet de:",
                     "",
-                    "§8 -§7 Vous téléportez à moins de §c 10 blocs§7",
+                    "§8 -§7 Vous téléporter à moins de §c 10 blocs§7",
                     "§8 -§7 Vous vous§d régénérez§c entièrement",
                     "§8 -§7 Vous gagnerez§e 2 pommes d'or");
             setTargetDistance(30);

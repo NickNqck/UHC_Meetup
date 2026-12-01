@@ -88,7 +88,7 @@ public class InoV2 extends ShinobiRoles {
     private static class SphereDeCaptation extends ItemPower {
 
         public SphereDeCaptation(@NonNull RoleBase role) {
-            super("Sphere de Captation", new Cooldown(60*5), new ItemBuilder(Material.NETHER_STAR).setName("§aSphere de Captation"), role,
+            super("Sphère de Captation", new Cooldown(60*5), new ItemBuilder(Material.NETHER_STAR).setName("§aSphère de Captation"), role,
                     "§7Vous permet d'obtenir§e Speed I§7 pendant§c 3 minutes§7 et d'obtenir les§c coordonnées§7 de toutes les créatures possédant du chakra (§dBijuus§7 et§a humains§7)");
         }
 
@@ -230,7 +230,7 @@ public class InoV2 extends ShinobiRoles {
                     "§7Une fois fait vous pourrez faire la commande \"§6/ns controle§7\"",
                     "§7Elle vous mettra en§a spectateur§7 autour de la dernière personne à qui vous avez donné du§a chakra§7,",
                     "",
-                    "§aAprès§c 15 secondes§7 vous reviendrez à votre position de départ avec§c 2 minutes§7 de§9 Résistance§7 et votre§a vie§7 régénérer§c entièrement§7.");
+                    "§aAprès§c 15 secondes§7 vous reviendrez à votre position de départ avec§c 2 minutes§7 de§9 Résistance§7 et votre§a vie§7 régénérée§c entièrement§7.");
         }
 
         @Override

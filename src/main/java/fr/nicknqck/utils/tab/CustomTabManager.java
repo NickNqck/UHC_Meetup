@@ -23,7 +23,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Gestionnaire de tab list personnalisées.
+ * Gestionnaire de tab lists personnalisées.
  * <p>
  * Chaque joueur possède sa propre {@link PlayerTab} avec :
  *  - Prefix/suffix/color personnalisés par cible, persistants même après
