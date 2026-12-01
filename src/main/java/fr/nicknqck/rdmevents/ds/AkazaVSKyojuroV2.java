@@ -260,7 +260,7 @@ public class AkazaVSKyojuroV2 extends Event implements Listener {
         private void onBattle(EntityDamageByEntityEvent event) {
             if (event.getEntity().getUniqueId().equals(getRole().getPlayer())) {
                 if (!use)return;
-                if (Main.RANDOM.nextInt(100) <= 10) {
+                if (Main.RANDOM.nextInt(100) < 10) {
                     event.setDamage(0.0);
                     event.getEntity().sendMessage("§7Vous avez esquivé les dégâts d'une attaque !");
                     ((Player) event.getEntity()).setNoDamageTicks(20);
