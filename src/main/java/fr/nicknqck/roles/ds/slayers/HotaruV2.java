@@ -76,6 +76,20 @@ public class HotaruV2 extends SlayerRoles {
         @Override
         public boolean onUse(@NonNull Player player, @NonNull Map<String, Object> args) {
             String[] strings = (String[]) args.get("args");
+            if (strings.length != 2) {
+                player.sendMessage("§cUtilisation: "+getName());
+                return false;
+            }
+            final Player target = Bukkit.getPlayer(strings[1]);
+            if (target == null) {
+                player.sendMessage("§b"+strings[1]+"§c n'est pas connecté(e) !");
+                return false;
+            }
+            final GamePlayer targetGamePlayer = getRole().getGameState().getGamePlayer().get(target.getUniqueId());
+            if (targetGamePlayer == null || !(targetGamePlayer.getRole() instanceof DemonsSlayersRoles)) {
+                player.sendMessage("§cCe joueur ne participe pas à la partie.");
+                return false;
+            }
             if (strings.length == 2) {
                 Player player1 = Bukkit.getPlayer(strings[1]);
                 if (player1 != null) {
@@ -104,6 +118,20 @@ public class HotaruV2 extends SlayerRoles {
         @Override
         public boolean onUse(@NonNull Player player, @NonNull Map<String, Object> args) {
             String[] strings = (String[]) args.get("args");
+            if (strings.length != 2) {
+                player.sendMessage("§cUtilisation: "+getName());
+                return false;
+            }
+            final Player target = Bukkit.getPlayer(strings[1]);
+            if (target == null) {
+                player.sendMessage("§b"+strings[1]+"§c n'est pas connecté(e) !");
+                return false;
+            }
+            final GamePlayer targetGamePlayer = getRole().getGameState().getGamePlayer().get(target.getUniqueId());
+            if (targetGamePlayer == null || !(targetGamePlayer.getRole() instanceof DemonsSlayersRoles)) {
+                player.sendMessage("§cCe joueur ne participe pas à la partie.");
+                return false;
+            }
             if (strings.length == 2) {
                 Player player1 = Bukkit.getPlayer(strings[1]);
                 if (player1 != null) {
@@ -140,6 +168,20 @@ public class HotaruV2 extends SlayerRoles {
         @Override
         public boolean onUse(@NonNull Player player, @NonNull Map<String, Object> args) {
             String[] strings = (String[]) args.get("args");
+            if (strings.length != 2) {
+                player.sendMessage("§cUtilisation: "+getName());
+                return false;
+            }
+            final Player target = Bukkit.getPlayer(strings[1]);
+            if (target == null) {
+                player.sendMessage("§b"+strings[1]+"§c n'est pas connecté(e) !");
+                return false;
+            }
+            final GamePlayer targetGamePlayer = getRole().getGameState().getGamePlayer().get(target.getUniqueId());
+            if (targetGamePlayer == null || !(targetGamePlayer.getRole() instanceof DemonsSlayersRoles)) {
+                player.sendMessage("§cCe joueur ne participe pas à la partie.");
+                return false;
+            }
             if (strings.length == 2) {
                 Player player1 = Bukkit.getPlayer(strings[1]);
                 if (player1 != null) {
