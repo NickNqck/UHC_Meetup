@@ -12,10 +12,9 @@ public class BiomeChanger {
             if (biomeF.get(null) instanceof BiomeBase[]) {
                 BiomeBase[] biomes = (BiomeBase[]) biomeF.get(null);
                 for (BiomeBase biome : biomes) {
+                    // Voulu : tous les biomes (plaines et rivières comprises) deviennent Roofed Forest
                     if (biome != null) {
-                    	if (biome != BiomeBase.PLAINS || biome != BiomeBase.RIVER) {
-                    		swap(biomes, biome);
-                    	}
+                        swap(biomes, biome);
                     }
                 }
             }
