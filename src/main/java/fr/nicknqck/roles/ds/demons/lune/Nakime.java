@@ -201,6 +201,7 @@ public class Nakime extends DemonsRoles {
 		for (Player p : Bukkit.getOnlinePlayers()) {
 			if (p.getWorld().getName().equalsIgnoreCase("nakime")) {
 				GameListener.RandomTp(p, Main.getInstance().getWorldManager().getGameWorld());
+				if (p.equals(owner)) continue;
 				p.sendMessage("§7Vous avez été éjecté de la§c cage de Nakime");
 				owner.sendMessage(p.getName()+"§7 est sorti(e) de votre cage");
 			}
