@@ -176,7 +176,7 @@ public class JigoroV2 extends DemonsSlayersRoles {
 				case KAIGAKU:
 					final KaigakuV2 kaigaku = findKaigaku(gameState);
 					if (kaigaku == null) {
-						setMaxUse(getMaxUse()+1);
+						// L'utilisation est rendue par la fermeture de l'inventaire (InventoryCloseEvent, pacte non choisi)
 						owner.sendMessage("§cKaigaku§f n'est pas présent dans la partie");
 						owner.closeInventory();
 						return;
@@ -198,7 +198,7 @@ public class JigoroV2 extends DemonsSlayersRoles {
 					getRole().getGamePlayer().sendMessage("§7Vous avez choisi le pacte§6 3");
 					final ZenItsuV2 zenItsu = findZenItsu(gameState);
 					if (zenItsu == null) {
-						setMaxUse(getMaxUse()+1);
+						// L'utilisation est rendue par la fermeture de l'inventaire (InventoryCloseEvent, pacte non choisi)
 						owner.sendMessage("§aZen'Itsu§f n'est pas présent dans la partie");
 						owner.closeInventory();
 						return;
