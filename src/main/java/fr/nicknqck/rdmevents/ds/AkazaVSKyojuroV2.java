@@ -1,6 +1,5 @@
 package fr.nicknqck.rdmevents.ds;
 
-import fr.nicknqck.GameListener;
 import fr.nicknqck.GameState;
 import fr.nicknqck.Main;
 import fr.nicknqck.enums.MDJ;
@@ -314,19 +313,11 @@ public class AkazaVSKyojuroV2 extends Event implements Listener {
                 cancel();
                 return;
             }
-            if (this.akazaVSKyojuroV2.realEnd && !this.akazaVSKyojuroV2.isLocationNull() && this.akaza != null && this.kyojuro != null) {
-                Player akaza = Bukkit.getPlayer(this.akaza.getPlayer());
-                Player kyojuro = Bukkit.getPlayer(this.kyojuro.getPlayer());
-                if (kyojuro != null) {
-                    Location loc = GameListener.generateRandomLocation(Main.getInstance().getWorldManager().getGameWorld());
-                    kyojuro.teleport(loc);
-                    this.akazaVSKyojuroV2.originalKyojuroLocation = null;
-                }
-                if (akaza != null) {
-                    Location loc = GameListener.generateRandomLocation(Main.getInstance().getWorldManager().getGameWorld());
-                    akaza.teleport(loc);
-                    this.akazaVSKyojuroV2.originalAkazaLocation = null;
-                }
+            if (this.akazaVSKyojuroV2.realEnd) {
+                // Le gagnant a déjà été ramené à sa position d'origine (detectWhoWin)
+                // et le perdant a déjà été placé en spectateur par DeathManager : on ne téléporte personne.
+                this.akazaVSKyojuroV2.originalAkazaLocation = null;
+                this.akazaVSKyojuroV2.originalKyojuroLocation = null;
                 cancel();
                 return;
             }
