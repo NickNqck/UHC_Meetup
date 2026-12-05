@@ -300,7 +300,7 @@ public class KagayaV2 extends SlayerRoles {
             EventUtils.registerRoleEvent(this);
             for (final UUID uuid : role.gameState.getGamePlayer().keySet()) {
                 if (uuid.equals(role.getPlayer()))continue;
-                ArmorStandUtils armorStand = new ArmorStandUtils(role.gameState.getGamePlayer().get(uuid).getLastLocation(), "TEST");
+                ArmorStandUtils armorStand = new ArmorStandUtils(role.gameState.getGamePlayer().get(uuid).getLastLocation(), getHealthText(Bukkit.getPlayer(uuid)));
                 armorStand.display(role.owner);
                 this.armorStands.put(uuid, armorStand);
             }
@@ -311,12 +311,17 @@ public class KagayaV2 extends SlayerRoles {
         public boolean onUse(@NonNull Player player, @NonNull Map<String, Object> args) {
             return false;
         }
+        /** @return la vie affichée au-dessus du joueur (« ? » s'il n'est pas connecté) */
+        private static String getHealthText(Player player) {
+            if (player == null) return "§c?❤";
+            return "§c"+new DecimalFormat("0").format(player.getHealth())+"❤";
+        }
         @EventHandler
         private void PlayerMooveEvent(PlayerMoveEvent event) {
             if (armorStands.containsKey(event.getPlayer().getUniqueId())) {
                 Player owner = Bukkit.getPlayer(getRole().getPlayer());
                 if (owner == null)return;
-                armorStands.get(event.getPlayer().getUniqueId()).rename("§c"+new DecimalFormat("0").format(event.getPlayer().getHealth())+"❤", owner);
+                armorStands.get(event.getPlayer().getUniqueId()).rename(getHealthText(event.getPlayer()), owner);
                 final Location to = new Location(event.getTo().getWorld(), event.getTo().getX(), event.getTo().getY()+0.5, event.getTo().getZ());
                 armorStands.get(event.getPlayer().getUniqueId()).teleport(to, owner);
             }
