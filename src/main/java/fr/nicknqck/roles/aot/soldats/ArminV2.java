@@ -103,7 +103,7 @@ public class ArminV2 extends SoldatsRoles implements Listener{
                             for (final ItemStack itemStack : itemStackList) {
                                 if (itemStack == null)continue;
                                 if (itemStack.getType().equals(Material.AIR))continue;
-                                for (int i = 18; i < 53; i++) {
+                                for (int i = 18; i < 54; i++) {
                                     if (inv.getInventory().getItem(i) == null) {
                                         inv.setItem(i, itemStack);
                                         break;
