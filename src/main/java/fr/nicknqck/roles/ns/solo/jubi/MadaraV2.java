@@ -340,17 +340,15 @@ public class MadaraV2 extends JubiRoles {
                             final MathUtil mathUtil = new MathUtil();
                             for(final Location loc : mathUtil.sphere(this.initLocation, 30, false)) {
                                 loc.getBlock().setType(Material.AIR);
-                                for (final Player p : Loc.getNearbyPlayers(loc, 0.9)) {
-                                    if (!p.getUniqueId().equals(this.uuid)) {
-                                        p.damage(0.0);
-                                        if (p.getHealth() - 10.0 <= 0) {
-                                            p.setHealth(1.0);
-                                        } else {
-                                            p.setHealth(p.getHealth()-10.0);
-                                        }
-                                        p.sendMessage("§7Vous avez subi les dégâts de la§c météorite§7 de§d Madara§7.");
-                                    }
+                            }
+                            // Une seule fois par joueur : tout le monde à moins de 30 blocs tombe à 1/2❤ (sauf Madara)
+                            for (final Player p : Loc.getNearbyPlayers(this.initLocation, 30)) {
+                                if (p.getUniqueId().equals(this.uuid)) continue;
+                                p.damage(0.0);
+                                if (p.getHealth() > 1.0) {
+                                    p.setHealth(1.0);
                                 }
+                                p.sendMessage("§7Vous avez subi les dégâts de la§c météorite§7 de§d Madara§7.");
                             }
                             mathUtil.spawnFallingBlocks(new Location(this.initLocation.getWorld(), this.initLocation.getX(), this.initLocation.getY()+10, this.initLocation.getZ()), Material.STONE, 8, false, false, 60);
                         });
