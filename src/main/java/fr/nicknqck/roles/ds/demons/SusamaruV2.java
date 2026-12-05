@@ -104,15 +104,15 @@ public class SusamaruV2 extends DemonsRoles {
         public boolean onUse(@NonNull Player player, @NonNull Map<String, Object> map) {
             if (getInteractType().equals(InteractType.INTERACT)) {
                 final PlayerInteractEvent event = (PlayerInteractEvent) map.get("event");
+                // Seul le clic gauche change de pouvoir : le clic droit sert à tirer, sans message
+                if (!event.getAction().name().contains("LEFT")) return false;
                 if (this.cdExplosif.isInCooldown() || this.cdTransporteur.isInCooldown()) {
                     player.sendMessage("§cImpossible de changer de pouvoir ");
                     return false;
                 }
-                if (event.getAction().name().contains("LEFT")) {
-                    player.sendMessage("§7Vous avez changé le pouvoir de votre§c Ballon");
-                    this.explosifPower = !this.explosifPower;
-                    return true;
-                }
+                player.sendMessage("§7Vous avez changé le pouvoir de votre§c Ballon");
+                this.explosifPower = !this.explosifPower;
+                return true;
             }
             return false;
         }
