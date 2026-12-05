@@ -91,7 +91,7 @@ public class NsCommands implements CommandExecutor {
 						for (NSRoles roles : genie) {
 							sb.append(roles.getOriginTeam().getColor()).append(roles.getName()).append("§7, ");
 						}
-						String string = sb.substring(0, sb.toString().length()-3)+".";
+						String string = sb.substring(0, sb.toString().length()-2)+".";
 						sender.sendMessage(string);
 						sender.sendMessage("");
 					}
@@ -101,7 +101,7 @@ public class NsCommands implements CommandExecutor {
 						for (NSRoles roles : intelligent) {
 							sb.append(roles.getOriginTeam().getColor()).append(roles.getName()).append("§7, ");
 						}
-						String string = sb.substring(0, sb.toString().length()-3)+".";
+						String string = sb.substring(0, sb.toString().length()-2)+".";
 						sender.sendMessage(string);
 						sender.sendMessage("");
 					}
@@ -111,7 +111,7 @@ public class NsCommands implements CommandExecutor {
 						for (NSRoles roles : moyenne) {
 							sb.append(roles.getOriginTeam().getColor()).append(roles.getName()).append("§7, ");
 						}
-						String string = sb.substring(0, sb.toString().length()-3)+".";
+						String string = sb.substring(0, sb.toString().length()-2)+".";
 						sender.sendMessage(string);
 						sender.sendMessage("");
 					}
@@ -121,7 +121,7 @@ public class NsCommands implements CommandExecutor {
 						for (NSRoles roles : peu) {
 							sb.append(roles.getOriginTeam().getColor()).append(roles.getName()).append("§7, ");
 						}
-						String string = sb.substring(0, sb.toString().length()-3)+".";
+						String string = sb.substring(0, sb.toString().length()-2)+".";
 						sender.sendMessage(string);
 						sender.sendMessage("");
 					}
@@ -165,7 +165,7 @@ public class NsCommands implements CommandExecutor {
 						for (RoleBase uRoles : legendaire) {
 							sb.append(uRoles.getOriginTeam().getColor()).append(uRoles.getName()).append("§7, ");
 						}
-						String string = sb.substring(0, sb.toString().length()-3)+".";
+						String string = sb.substring(0, sb.toString().length()-2)+".";
 						sender.sendMessage(string);
 						sender.sendMessage("");
 					}
@@ -175,7 +175,7 @@ public class NsCommands implements CommandExecutor {
 						for (RoleBase uRoles : cool) {
 							sb.append(uRoles.getOriginTeam().getColor()).append(uRoles.getName()).append("§7, ");
 						}
-						String string = sb.substring(0, sb.toString().length()-3)+".";
+						String string = sb.substring(0, sb.toString().length()-2)+".";
 						sender.sendMessage(string);
 						sender.sendMessage("");
 					}
@@ -185,7 +185,7 @@ public class NsCommands implements CommandExecutor {
 						for (RoleBase uRoles : useless) {
 							sb.append(uRoles.getOriginTeam().getColor()).append(uRoles.getName()).append("§7, ");
 						}
-						String string = sb.substring(0, sb.toString().length()-3)+".";
+						String string = sb.substring(0, sb.toString().length()-2)+".";
 						sender.sendMessage(string);
 						sender.sendMessage("");
 					}
