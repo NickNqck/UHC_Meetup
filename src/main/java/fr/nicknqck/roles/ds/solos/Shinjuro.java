@@ -130,6 +130,10 @@ public class Shinjuro extends DemonsSlayersRoles implements IAllianceRole{
                     TornadoWaveEffect.launch(getPlugin(), player);
                 } else {
                     final List<Location> list = getForwardArcLocations(player.getEyeLocation(), 30, 20, 10);
+                    if (list.isEmpty()) {
+                        player.sendMessage("§cIl n'y a pas assez de place devant vous pour utiliser ce pouvoir.");
+                        return false;
+                    }
                     final Location last = list.get(list.size()-1);
                     new BukkitRunnable() {
 
