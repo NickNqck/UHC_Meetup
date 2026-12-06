@@ -124,7 +124,7 @@ public class GaaraV2 extends NSSoloRoles implements Listener{
 
         public ShukakuPower(@NonNull GaaraV2 role) {
             super("Shukaku", new Cooldown(60*20), new ItemBuilder(Material.INK_SACK).setDurability(11).setName("§eShukaku"), role,
-                    "§7Pendant§c 5 minutes§7, vous donne l'effet§c Force I§7, également, vos techniques utiliseront§c 2x moins§7 de§e sable§7. (1x/20m)");
+                    "§7Pendant§c 5 minutes§7, vous donne l'effet§c Force I§7, également, vos techniques utiliseront§c 2x moins§7 de§e sable§7 (le minimum de§e sable§7 exigé pour les utiliser reste le même). (1x/20m)");
             this.gaaraV2 = role;
             EventUtils.registerRoleEvent(this);
         }
@@ -395,7 +395,7 @@ public class GaaraV2 extends NSSoloRoles implements Listener{
             super("Attaque", new Cooldown(1), new ItemBuilder(Material.NETHER_STAR).setName("§eAttaque"), role,
                     "§7Ouvre un menu permettant d'équiper l'un des pouvoirs suivants: ",
                     "",
-                    "§8 -§e Tsunami de sable§7: Crée une§e vague de sable§7 devant vous propulsant les joueurs touchés et leur infligeant§c 1❤§7 de§c dégâts§7. (Coût:§e 30 sables§7)",
+                    "§8 -§e Tsunami de sable§7: Crée une§e vague de sable§7 devant vous propulsant les joueurs touchés et leur infligeant§c 2❤§7 de§c dégâts§7. (Coût:§e 30 sables§7)",
                     "",
                     "§8 -§e Sarcophage de sable§7: Crée un§e sarcophage§7 composé de§e sable§7 sur le joueur visé. (Coût:§e 45 sables§7)",
                     "",
