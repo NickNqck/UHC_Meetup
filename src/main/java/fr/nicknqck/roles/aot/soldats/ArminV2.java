@@ -84,6 +84,11 @@ public class ArminV2 extends SoldatsRoles implements Listener{
                         player.sendMessage("§cImpossible de viser ce joueur !");
                         return false;
                     }
+                    // La cible doit être proche : même monde et 15 blocs maximum
+                    if (!target.getWorld().equals(player.getWorld()) || target.getLocation().distance(player.getLocation()) > 15) {
+                        player.sendMessage("§b"+target.getName()+"§c n'est pas à moins de 15 blocs de vous.");
+                        return false;
+                    }
                     final PowerTakeInfoEvent event = new PowerTakeInfoEvent(this, gamePlayer, InfoType.INV);
                     Bukkit.getPluginManager().callEvent(event);
                     if (!event.isCancelled()) {
