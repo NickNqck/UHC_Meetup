@@ -151,6 +151,8 @@ public class DomaV2 extends DemonsRoles {
                             if (gamePlayer == null)continue;
                             if (!gamePlayer.isOnline())continue;
                             if (!gamePlayer.isAlive())continue;
+                            // Seuls les joueurs restés au moins 5 secondes dans la zone (ceux qui ont eu de la glace) sont touchés
+                            if (this.map.get(uuid) < 5)continue;
                             player.sendMessage("§7Vous avez été touché par la§b décharge de gel§7 de§c Doma§7.");
                             if (gamePlayer.getRole() == null) {
                                 player.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, 20*30, 1, false, false), true);
@@ -189,6 +191,7 @@ public class DomaV2 extends DemonsRoles {
                 player.sendMessage("§7Votre§b gel§7 est maintenant§a activé§7.");
             } else {
                 activate = false;
+                getRole().getGamePlayer().getActionBarManager().removeInActionBar("doma.gele");
                 player.sendMessage("§7Votre§b gel§7 est maintenant§c désactivé§7.");
             }
             return true;
