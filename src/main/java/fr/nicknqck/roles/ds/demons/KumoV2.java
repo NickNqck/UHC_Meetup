@@ -61,9 +61,11 @@ public class KumoV2 extends DemonInferieurRole {
     public void RoleGiven(GameState gameState) {
         addPower(new PrisonPower(this), true);
         addPower(new CoconPower(this), true);
-        Bukkit.getScheduler().runTaskLaterAsynchronously(Main.getInstance(), () -> {
+        Bukkit.getScheduler().runTaskLater(Main.getInstance(), () -> {
             if (getGameState().getAttributedRole().contains(Roles.Rui)) {
                 final GamePlayer rui = getListGamePlayerFromRole(RuiV2.class).stream().findFirst().get();
+                // Comme DemonInferieurRole#RoleGiven : nécessaire pour retirer la lune de la description à sa mort
+                EventUtils.registerEvents(this);
                 getMessageOnDescription().add("§7Votre§c lune§7 est §c"+rui.getPlayerName());
                 setLune((DemonsRoles) rui.getRole());
             } else {
