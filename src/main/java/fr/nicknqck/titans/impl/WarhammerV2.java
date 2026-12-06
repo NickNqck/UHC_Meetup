@@ -302,7 +302,7 @@ public class WarhammerV2 extends TitanBase implements Listener {
                     this.deathLocation.getY()+15,
                     this.deathLocation.getBlockZ()
             );
-            MathUtil.sendParticleLine(loc, this.warhammer.blocDeathLocation, EnumParticle.PORTAL, (int) this.deathLocation.distance(this.warhammer.blocDeathLocation));
+            MathUtil.sendParticleLine(loc, this.warhammer.blocDeathLocation, EnumParticle.PORTAL, (int) loc.distance(this.warhammer.blocDeathLocation));
             this.timeRemaining--;
         }
         private Location getRandomLocation() {
