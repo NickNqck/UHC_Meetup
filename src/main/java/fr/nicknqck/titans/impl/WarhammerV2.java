@@ -1,6 +1,5 @@
 package fr.nicknqck.titans.impl;
 
-import fr.nicknqck.Border;
 import fr.nicknqck.GameState;
 import fr.nicknqck.Main;
 import fr.nicknqck.enums.TitanForm;
@@ -306,50 +305,16 @@ public class WarhammerV2 extends TitanBase implements Listener {
             this.timeRemaining--;
         }
         private Location getRandomLocation() {
-            Location location = null;
-            int essaie = 0;
-            while (location == null && essaie <= 1000) {
-                essaie++;
-                location = new Location(Main.getInstance().getWorldManager().getGameWorld(),
-                        Main.RANDOM.nextInt(Border.getMaxBorderSize()),
-                        60,
-                        Main.RANDOM.nextInt(Border.getMaxBorderSize()));
-                if (Main.RANDOM.nextInt(100) <= 50) {
-                    location.setX(-location.getBlockX());
-                }
-                if (Main.RANDOM.nextInt(100) <= 50) {
-                    location.setZ(-location.getBlockZ());
-                }
-                if (location.getBlockX() >= (Border.getMaxBorderSize()-10)) {
-                    location = null;
-                    continue;
-                }
-                if (location.getBlockX() <= (-Border.getMaxBorderSize()+10)) {
-                    location = null;
-                    continue;
-                }
-                if (location.getBlockZ() >= (Border.getMaxBorderSize()-10)) {
-                    location = null;
-                    continue;
-                }
-                if (location.getBlockZ() <= (-Border.getMinBorderSize()+10)) {
-                    location = null;
-                    continue;
-                }
-                if (location.getBlockX() <= Border.getMinBorderSize()) {
-                    location = null;
-                    continue;
-                }
-                if (location.getBlockZ() <= Border.getMinBorderSize()) {
-                    location = null;
-                }
-            }
-            if (location == null) {//location par défaut x:100 z:100
-                location = new Location(Main.getInstance().getWorldManager().getGameWorld(),
-                        100,
-                        0,
-                        100);
-            }
+            // Point aléatoire dans la bordure actuelle du monde de jeu (taille réelle, réduction comprise), à 10 blocs du bord
+            final World world = Main.getInstance().getWorldManager().getGameWorld();
+            final WorldBorder worldBorder = world.getWorldBorder();
+            final Location center = worldBorder.getCenter();
+            final double halfSize = worldBorder.getSize() / 2.0;
+            final double radius = halfSize > 20 ? halfSize - 10 : halfSize / 2.0;
+            final Location location = new Location(world,
+                    center.getX() + (Main.RANDOM.nextDouble() * 2.0 - 1.0) * radius,
+                    0,
+                    center.getZ() + (Main.RANDOM.nextDouble() * 2.0 - 1.0) * radius);
             location.setY(location.getWorld().getHighestBlockYAt(location)+1);
             return location;
         }
