@@ -376,12 +376,12 @@ public class HantenguV3 extends DemonsRoles implements Listener {
                 if (!potionEffect.getType().equals(PotionEffectType.WEAKNESS))continue;
                 if (!this.getRole().getEffects().get(potionEffect).equals(EffectWhen.PERMANENT))continue;
                 this.getRole().getEffects().remove(potionEffect);
-                Bukkit.getScheduler().runTask(getPlugin(), () -> {
-                    final Player player = Bukkit.getPlayer(getRole().getPlayer());
-                    if (player != null) {
-                        player.removePotionEffect(PotionEffectType.WEAKNESS);
-                    }
-                });
+                // Retrait immédiat (appelé au clic dans le menu, donc sur le thread principal) : un retrait au tick
+                // suivant enlèverait aussi la Faiblesse I donnée juste après par la forme Urami
+                final Player player = Bukkit.getPlayer(getRole().getPlayer());
+                if (player != null) {
+                    player.removePotionEffect(PotionEffectType.WEAKNESS);
+                }
                 break;
             }
         }
