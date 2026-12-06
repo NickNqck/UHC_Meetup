@@ -121,6 +121,8 @@ public class KisameV2 extends AkatsukiRoles {
                         final SamehadaUseEvent samehadaUseEvent = new SamehadaUseEvent(player, victim, (KisameV2) getRole());
                         Bukkit.getServer().getPluginManager().callEvent(samehadaUseEvent);
                         if (samehadaUseEvent.isCancelled()) {
+                            // Cible immunisée (Killer Bee) : le compteur repart à zéro au lieu d'afficher 26/25, 27/25…
+                            this.map.put(victim.getDisplayName(), 0);
                             return false;
                         }
                         victim.setHealth(Math.max(victim.getHealth()-4.0, 1.0));
