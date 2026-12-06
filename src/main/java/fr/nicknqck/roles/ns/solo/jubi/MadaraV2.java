@@ -31,6 +31,7 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
@@ -278,12 +279,30 @@ public class MadaraV2 extends JubiRoles {
                 return true;
             }
         }
-        private static class Meteorite extends Power {
+        private static class Meteorite extends Power implements Listener {
+
+            // Moment de l'impact (ms) : pendant 15 s, Madara ne peut pas être étouffé par les blocs de pierre de sa météorite
+            private long impactMillis = 0L;
 
             public Meteorite(@NonNull RoleBase role) {
                 super("Météorite", null, role);
                 setShowInDesc(false);
                 setMaxUse(1);
+                EventUtils.registerRoleEvent(this);
+            }
+
+            @EventHandler
+            private void onSuffocation(final EntityDamageEvent event) {
+                if (!event.getCause().equals(EntityDamageEvent.DamageCause.SUFFOCATION))return;
+                if (!(event.getEntity() instanceof Player))return;
+                if (!event.getEntity().getUniqueId().equals(getRole().getPlayer()))return;
+                if (this.impactMillis == 0L || System.currentTimeMillis() - this.impactMillis > 15_000L)return;
+                event.setCancelled(true);
+                // Madara est remonté au-dessus des blocs qui l'ensevelissent
+                final Location location = event.getEntity().getLocation();
+                final Location top = location.clone();
+                top.setY(location.getWorld().getHighestBlockYAt(location) + 1.0);
+                event.getEntity().teleport(top);
             }
 
             @Override
@@ -337,6 +356,7 @@ public class MadaraV2 extends JubiRoles {
                         this.meteorite.getRole().getGamePlayer().getActionBarManager().removeInActionBar("madara.meteorite");
                         Bukkit.getScheduler().runTask(Main.getInstance(), () -> {
                             PotionUtils.addTempNoFall(this.meteorite.getRole().getPlayer(), 2);
+                            this.meteorite.impactMillis = System.currentTimeMillis();
                             final MathUtil mathUtil = new MathUtil();
                             for(final Location loc : mathUtil.sphere(this.initLocation, 30, false)) {
                                 loc.getBlock().setType(Material.AIR);
