@@ -162,6 +162,7 @@ public class SlayerSolo extends DemonsSlayersRoles {
         public boolean onUse(@NonNull Player player, @NonNull Map<String, Object> args) {
             if (getInteractType().equals(InteractType.INTERACT)) {
                 this.using = true;
+                this.taped.clear();
                 player.sendMessage("§7Votre§e Foudre§7 est prête, vous avez maintenant§c 60 secondes§7 pour l'utiliser sur un§c joueur§7.");
                 EventUtils.registerRoleEvent(this);
                 new EndFoudreRunnable(getRole().getGameState(), this).runTaskTimer(getPlugin(), 0, 20);
@@ -251,6 +252,7 @@ public class SlayerSolo extends DemonsSlayersRoles {
 
         protected EauPower(RoleBase role) {
             super("§bSouffle de l'Eau", new Cooldown(60*6), new ItemBuilder(Material.NETHER_STAR).setName("§bSouffle de l'Eau"), role);
+            EventUtils.registerRoleEvent(this);
         }
 
         @Override
@@ -294,8 +296,11 @@ public class SlayerSolo extends DemonsSlayersRoles {
                     ItemStack boots = event.getPlayer().getInventory().getBoots();
                     if (boots != null) {
                         if (!boots.hasItemMeta())return;
-                        if (boots.getItemMeta().hasEnchant(Enchantment.DEPTH_STRIDER)) {
-                            boots.getItemMeta().removeEnchant(Enchantment.DEPTH_STRIDER);
+                        final ItemMeta meta = boots.getItemMeta();
+                        if (meta.hasEnchant(Enchantment.DEPTH_STRIDER)) {
+                            meta.removeEnchant(Enchantment.DEPTH_STRIDER);
+                            boots.setItemMeta(meta);
+                            event.getPlayer().getInventory().setBoots(boots);
                         }
                     }
                 }
@@ -321,8 +326,9 @@ public class SlayerSolo extends DemonsSlayersRoles {
         }
         @EventHandler
         private void onBaston(UHCPlayerBattleEvent event) {
+            if (event.isPatch()) return; // l'événement est appelé deux fois par coup (avant et après le patch)
             if (event.getDamager().getUuid().equals(getRole().getPlayer())) {
-                if (Main.RANDOM.nextInt(100) <= 20) {
+                if (Main.RANDOM.nextInt(100) < 20) {
                     event.getOriginEvent().getEntity().setFireTicks(20*20);
                 }
             }
@@ -377,6 +383,8 @@ public class SlayerSolo extends DemonsSlayersRoles {
                     }
                     gamePlayer.stun(10);
                     final Set<Location> sphere = new MathUtil().sphere(target.getLocation(), 4, true);
+                    // On ne remplace que l'air : sinon le sol sous la cible est transformé puis retiré (trou dans le terrain)
+                    sphere.removeIf(loc -> loc.getBlock().getType() != Material.AIR);
                     Bukkit.getScheduler().runTask(getPlugin(), () -> {
                         for (final Location loc : sphere) {
                             loc.getBlock().setType(Material.STONE);
