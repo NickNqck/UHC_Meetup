@@ -200,7 +200,7 @@ public class InosukeV2 extends SlayerRoles {
             switch (random) {
                 case 0:
                     toReturn = "§aVous sentez la force vitale de§c "+target.getDisplayName()+"§a il a l'air d'avoir §c"+
-                            new DecimalFormat("0").format(target.getMaxHealth())+"❤ permanents§a, on dirait même qu'il possède§c "+
+                            new DecimalFormat("0.#").format(target.getMaxHealth()/2)+"❤ permanents§a, on dirait même qu'il possède§c "+
                             getHealthPercentage(target)+"§a de sa vie maximum.";
                     break;
                 case 1:
