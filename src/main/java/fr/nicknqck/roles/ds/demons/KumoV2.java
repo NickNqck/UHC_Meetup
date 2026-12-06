@@ -3,6 +3,7 @@ package fr.nicknqck.roles.ds.demons;
 import fr.nicknqck.GameState;
 import fr.nicknqck.Main;
 import fr.nicknqck.enums.Roles;
+import fr.nicknqck.events.custom.GameEndEvent;
 import fr.nicknqck.events.custom.time.SecondPassEvent;
 import fr.nicknqck.player.GamePlayer;
 import fr.nicknqck.roles.builder.AutomaticDesc;
@@ -23,6 +24,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
+import org.bukkit.block.BlockState;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -154,12 +156,39 @@ public class KumoV2 extends DemonInferieurRole {
             this.timeInside = 4;
         }
     }
-    private static class CoconPower extends ItemPower {
+    private static class CoconPower extends ItemPower implements Listener {
+
+        // Blocs d'origine remplacés par les toiles du cocon, remis en place quand le cooldown est écoulé (clé = position du bloc)
+        private final Map<Location, BlockState> originalBlocks = new LinkedHashMap<>();
 
         public CoconPower(@NonNull RoleBase role) {
             super("Cocon", new Cooldown(60*5), new ItemBuilder(Material.STRING).setName("§cCocon"), role,
                     "§7En visant un joueur, vous permet de lui mettre des§c cobweb§7 là où il est.");
             setTargetDistance(25);
+            EventUtils.registerRoleEvent(this);
+        }
+
+        @EventHandler
+        private void onSecond(final SecondPassEvent event) {
+            if (this.originalBlocks.isEmpty())return;
+            if (event.isInGame() && getCooldown().isInCooldown())return;
+            resetBlocks();
+        }
+
+        @EventHandler
+        private void onEndGame(final GameEndEvent event) {
+            resetBlocks();
+        }
+
+        private void resetBlocks() {
+            for (final BlockState state : this.originalBlocks.values()) {
+                if (Bukkit.getWorld(state.getWorld().getUID()) == null)continue;
+                final Material current = state.getBlock().getType();
+                // On ne remet le bloc d'origine que si la toile est encore là ou a été cassée (on n'écrase pas un bloc posé depuis)
+                if (!current.equals(Material.WEB) && !current.equals(Material.AIR))continue;
+                state.update(true, false);
+            }
+            this.originalBlocks.clear();
         }
 
         @Override
@@ -172,6 +201,9 @@ public class KumoV2 extends DemonInferieurRole {
                 }
                 final List<Block> blockList = this.getBlockAround(target);
                 for (final Block block : blockList) {
+                    if (!this.originalBlocks.containsKey(block.getLocation())) {
+                        this.originalBlocks.put(block.getLocation(), block.getState());
+                    }
                     block.setType(Material.WEB);
                 }
                 player.sendMessage("§bVous avez enfermé dans un cocon§c "+target.getName());
