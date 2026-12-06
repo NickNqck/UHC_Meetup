@@ -109,6 +109,11 @@ public class InosukeV2 extends SlayerRoles {
                 }
                 Player target = Bukkit.getPlayer(args[1]);
                 if (target != null) {
+                    // Même filtre que la liste proposée : joueur non spectateur, dans le même monde, à 50 blocs ou moins
+                    if (!Loc.getNearbyPlayers(player, 50).contains(target)) {
+                        player.sendMessage("§c"+target.getDisplayName()+"§c n'est pas à moins de 50 blocs de vous.");
+                        return false;
+                    }
                     player.sendMessage("§7Commencement de la§c traque§7 contre§c "+target.getDisplayName());
                     setWorkWhenInCooldown(false);
                     traque = false;
