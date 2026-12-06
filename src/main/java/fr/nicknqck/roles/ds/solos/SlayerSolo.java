@@ -81,14 +81,14 @@ public class SlayerSolo extends DemonsSlayersRoles {
                        new TextComponent("§7Vous donne l'effet§e Speed I§7 et enchante vos bottes§b Depth Strider III§7 pendant§c 3 minutes")
                   }),
                   "§bSouffle de l'Eau",
-                  60*3
+                  60*6
           ),
           new TripleMap<>(
                   new HoverEvent(HoverEvent.Action.SHOW_TEXT, new BaseComponent[]{
                           new TextComponent("§7Vous donne l'effet§e Speed II§7 et§a No Fall§7 pendant§c 2 minutes")
                   }),
                   "§aSouffle du Vent",
-                  60*3
+                  60*5
           ),
           new TripleMap<>(
                   new HoverEvent(HoverEvent.Action.SHOW_TEXT, new BaseComponent[]{
@@ -96,22 +96,22 @@ public class SlayerSolo extends DemonsSlayersRoles {
                               "§7infligera§c 2❤§7 supplémentaires ainsi que l'effet§8 Slowness I§7 pendant§c 15 secondes§7.")
                   }),
                   "§eSouffle de la Foudre",
-                  60*5
+                  60*6
         ),
         new TripleMap<>(
                 new HoverEvent(HoverEvent.Action.SHOW_TEXT, new BaseComponent[] {
                         new TextComponent("§7Vous donne l'effet§6 Résistance au feu§7 et§c 20%§7 de§c chance§7 de§6 brûler§7 les joueurs que vous frappez pendant§c 3 minutes§7.")
                 }),
                 "§cSouffle du Feu",
-                60*3
+                60*6
         ),
         new TripleMap<>(
                 new HoverEvent(HoverEvent.Action.SHOW_TEXT, new BaseComponent[]{
                     new TextComponent("§7En visant un joueur, permet de l'enfermer dans une boule de pierre\n" +
-                            "§7et de vous §ctéléporter§7 au-dessus de cette dernière, également, vous donne§c 10 secondes§7 de§6 Haste II§7.")
+                            "§7et de vous §ctéléporter§7 au-dessus de cette dernière, également, vous donne§c 15 secondes§7 de§6 Haste II§7.")
                 }),
                 "§8Souffle de la Roche",
-                60*8-15
+                60*8
         )
                 );
         this.desc = automaticDesc.getText();
