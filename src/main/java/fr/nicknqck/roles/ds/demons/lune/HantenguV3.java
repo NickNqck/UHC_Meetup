@@ -170,7 +170,7 @@ public class HantenguV3 extends DemonsRoles implements Listener {
                     "",
                     "§8 -§a Karaku§7: ",
                     "",
-                    AllDesc.tab+"§7Vous donne l'effet§e Vitesse I§7 pendant le temps de la§c transformation§7 ainsi que l'insensibilité aux§c dégâts§7 de§a chute§7,",
+                    AllDesc.tab+"§7Vous donne l'effet§e Vitesse I§7 pendant le temps de la§c transformation§7 ainsi que l'insensibilité aux§c dégâts§7 de§a chute§7 (conservée pendant les§c transformations§7 suivantes jusqu'à la fin de§e Zohakuten§7),",
                     "§7également, pendant la transformation vous pouvez utiliser le \"§aUchiwa§7\".",
                     "",
                     AllDesc.tab+"§aUchiwa§7: Tous les joueurs étant à moins de§c 50 blocs§7 et qui ne sont pas§c Muzan§7 seront téléportés§c 50 blocs§7 vers le haut.",
