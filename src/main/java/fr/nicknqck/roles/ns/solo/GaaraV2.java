@@ -203,7 +203,8 @@ public class GaaraV2 extends NSSoloRoles implements Listener{
                             return true;
                         }
                     } else if (defense.equals(Defense.ARMURE)) {
-                        if (this.gaaraV2.reserve < 25) {
+                        // Le minimum ne s'applique qu'à l'activation : la désactivation doit toujours être possible
+                        if (!this.armure && this.gaaraV2.reserve < 25) {
                             player.sendMessage("§cIl vous faut§6 25§e sable§c minimum pour utiliser cette technique");
                             return false;
                         }
@@ -546,17 +547,19 @@ public class GaaraV2 extends NSSoloRoles implements Listener{
                 }
 
                 player.updateInventory();
-                new Wave(initialLocation.toVector(), shape);
+                new Wave(initialLocation.toVector(), shape, player.getUniqueId());
             }
             private static class Wave extends BukkitRunnable {
 
                 private final Vector origin;
                 private final List<List<Location>> shape;
+                private final UUID owner;
                 private int index;
 
-                public Wave(Vector origin, List<List<Location>> shape) {
+                public Wave(Vector origin, List<List<Location>> shape, UUID owner) {
                     this.origin = origin;
                     this.shape = shape;
+                    this.owner = owner;
                     this.start();
                 }
 
@@ -576,7 +579,10 @@ public class GaaraV2 extends NSSoloRoles implements Listener{
                         fb.setDropItem(false);
                         fb.setHurtEntities(true);
                         fb.setVelocity(new Vector(0, .3, 0));
-                        for (Player players : Bukkit.getOnlinePlayers()) {
+                        // Seulement les joueurs du même monde, à hauteur de la vague, et jamais Gaara lui-même
+                        for (Player players : loc.getWorld().getPlayers()) {
+                            if (players.getUniqueId().equals(this.owner))continue;
+                            if (Math.abs(players.getLocation().getY() - loc.getY()) > 3)continue;
                             if(WorldUtils.getDistanceBetweenTwoLocations(players.getLocation(), loc) <= 1){
                                 Vector fromPlayerToTarget = players.getLocation().toVector().clone().subtract(origin);
                                 fromPlayerToTarget.multiply(4); //6
