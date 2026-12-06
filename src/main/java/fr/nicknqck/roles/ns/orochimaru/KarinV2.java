@@ -102,11 +102,13 @@ public class KarinV2 extends OrochimaruRoles {
                 for (@NonNull final Power power : powerList) {
                     if (power.getCooldown() == null)continue;
                     if (!power.getCooldown().isInCooldown())continue;
-                    if (power.getCooldown().getCooldownRemaining() >= 60)continue;
+                    // Réduction réelle d'une minute (au plus le temps restant)
+                    power.getCooldown().addSeconds(-Math.min(60, power.getCooldown().getCooldownRemaining()));
                     player.sendMessage("§7Vous avez réduit le§b cooldown§7 de l'un des§c pouvoirs§7 de§a "+target.getDisplayName());
-                    target.sendMessage("§7Le§c cooldown§7 de§b "+(power instanceof ItemPower ? ((ItemPower) power).getItem().getItemMeta().getDisplayName() : power.getName()));
+                    target.sendMessage("§7Le§c cooldown§7 de§b "+(power instanceof ItemPower ? ((ItemPower) power).getItem().getItemMeta().getDisplayName() : power.getName())+"§7 a été réduit de§c 1 minute§7.");
                     return true;
                 }
+                player.sendMessage("§cAucun pouvoir de ce joueur n'est en cooldown.");
             }
             return false;
         }
