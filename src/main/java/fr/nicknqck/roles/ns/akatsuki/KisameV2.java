@@ -175,7 +175,10 @@ public class KisameV2 extends AkatsukiRoles {
             suibunRunnable.cancel();
             Bukkit.getScheduler().runTask(Main.getInstance(), () -> {
                 for (@NonNull final Block block : this.blockList) {
-                    block.setType(Material.AIR);
+                    // On ne retire que l'eau de la bulle, pas les blocs posés dedans entre-temps par les joueurs
+                    if (block.getType() == Material.WATER || block.getType() == Material.STATIONARY_WATER) {
+                        block.setType(Material.AIR);
+                    }
                 }
                 this.blockList.clear();
             });
@@ -209,6 +212,11 @@ public class KisameV2 extends AkatsukiRoles {
             public void run() {
                 if (!gameState.getServerState().equals(GameState.ServerStates.InGame)) {
                     cancel();
+                    return;
+                }
+                if (!this.gamePlayer.isAlive() || !this.gamePlayer.isOnline()) {
+                    // Kisame mort ou déconnecté : sa dernière position ne bouge plus, la bulle ne disparaîtrait jamais
+                    this.suibun.stop(this);
                     return;
                 }
                 if (!gamePlayer.getLastLocation().getBlock().getType().name().contains("WATER")) {
