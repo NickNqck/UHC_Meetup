@@ -123,6 +123,20 @@ public class KillerBeeV2 extends ShinobiRoles implements Listener {
             public void run() {
                 if (!GameState.getInstance().getServerState().equals(GameState.ServerStates.InGame) || this.timeLeft <= 0) {
                     this.hashibiPower.getRole().getGamePlayer().getActionBarManager().removeInActionBar("killerbeev2.gyukitimer");
+                    if (this.timeLeft <= 0) {
+                        // Fin de Gyuki : on retire les 2❤ supplémentaires données à l'activation
+                        Bukkit.getScheduler().runTask(Main.getInstance(), () -> {
+                            final RoleBase role = this.hashibiPower.getRole();
+                            role.setMaxHealth(role.getMaxHealth()-4.0);
+                            final Player owner = Bukkit.getPlayer(role.getPlayer());
+                            if (owner == null)return;
+                            owner.setMaxHealth(role.getMaxHealth());
+                            if (owner.getHealth() > owner.getMaxHealth()) {
+                                owner.setHealth(owner.getMaxHealth());
+                            }
+                            owner.sendMessage("§7Le§a chakra§7 de§a Gyuki§7 se dissipe, vous perdez vos§c 2❤ supplémentaires§7.");
+                        });
+                    }
                     cancel();
                     return;
                 }
