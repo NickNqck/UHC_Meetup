@@ -419,6 +419,13 @@ public class EnmuV2 extends DemonsRoles {
                 if (!this.sommeilUltime.getRole().getGamePlayer().isAlive()) {
                     return;
                 }
+                final GamePlayer gameTarget = this.gameState.getGamePlayer().get(this.uuid);
+                if (gameTarget == null || !gameTarget.isAlive()) {
+                    // La cible est morte : le sommeil ne pourra jamais se déclencher
+                    this.sommeilUltime.getRole().getGamePlayer().getActionBarManager().removeInActionBar("enmuv2.dueltime");
+                    cancel();
+                    return;
+                }
                 if (this.sommeilUltime.getRole().getGamePlayer().getLastLocation().getWorld().getName().equals("enmuv2_duel")) {
                     return;
                 }
