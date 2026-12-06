@@ -291,7 +291,7 @@ public class MadaraV2 extends JubiRoles {
                 player.closeInventory();
                 player.sendMessage("§7Votre§c météorite§7 arrivera à terre dans§c 10 secondes§7.");
                 new MeteoriteRunnable(player, this);
-                Loc.getNearbyPlayers(player, 50)
+                Loc.getNearbyPlayers(player, 30)
                         .stream()
                         .filter(p -> GameState.getInstance().getInGamePlayers().contains(p.getUniqueId()))
                         .filter(p -> !GameState.getInstance().hasRoleNull(p.getUniqueId()))
@@ -324,7 +324,7 @@ public class MadaraV2 extends JubiRoles {
                         if (owner != null){
                             owner.sendMessage("§7Votre météorite atterrira dans 5s");
                         }
-                        for (final GamePlayer gamePlayer : Loc.getNearbyGamePlayers(this.initLocation, 50)) {
+                        for (final GamePlayer gamePlayer : Loc.getNearbyGamePlayers(this.initLocation, 30)) {
                             final Player p = Bukkit.getPlayer(gamePlayer.getUuid());
                             if (p == null)continue;
                             this.meteorite.getRole().playSound(p, "mob.wither.death");
