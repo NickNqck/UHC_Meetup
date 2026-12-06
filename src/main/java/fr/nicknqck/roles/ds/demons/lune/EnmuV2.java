@@ -101,8 +101,8 @@ public class EnmuV2 extends DemonsRoles {
                     "§7Si vous perdez votre§c duel§7 vous réapparaitrez en perdant§c 2❤ permanents§7 ainsi que ce pouvoir",
                     "",
                     "§7Si vous gagnez votre§c duel§7 vous obtiendrez §c1/2❤ permanent§7, ainsi qu'une utilisation de ce pouvoir.",
-                    "§7Si la personne que vous aviez tué était un§a pilier§7 ou un rôle§e solitaire§7 vous gagnerez §c1/2❤ permanent§7 en§c plus§7.",
-                    "§7Si la personne que vous avez vaincu possédait §cun§7 ou§c des effet§7(§cs§7)§c permanent§7(§cs§7), durant le§c cycle§7 de sa mort vous obtiendrez§c +10%§7 de cette/ces§c effet§7(§cs§7)");
+                    "§7Si la personne que vous aviez tuée était un§a pilier§7 ou un rôle§e solitaire§7 vous gagnerez §c1/2❤ permanent§7 en§c plus§7.",
+                    "§7Si la personne que vous avez vaincue possédait §cun§7 ou§c des effet§7(§cs§7)§c permanent§7(§cs§7), durant le§c cycle§7 de sa mort vous obtiendrez§c +10%§7 de cette/ces§c effet§7(§cs§7)");
             this.arena = getWorld();
             clearArena();
             setMaxUse(1);
@@ -142,13 +142,13 @@ public class EnmuV2 extends DemonsRoles {
                     "\"seaLevel\":" + 10 +
                     ",\"useCaves\":" + false + //S'il y aura des caves ou non
                     ",\"useDungeons\":" + false + //S'il y aura des donjons ou non
-                    ",\"dungeonChance\":" + 8 + //Probo dongeon 8 = vanilla
+                    ",\"dungeonChance\":" + 8 + //Proba donjon 8 = vanilla
                     ",\"useStrongholds\":" + false + //S'il y aura des strongholds
                     ",\"useVillages\":" + false + //S'il y aura des villages ou non
                     ",\"useMineShafts\":" + false + //S'il y aura des mineshafts ou non
                     ",\"useTemples\":" + false + //S'il y aura des temples de la jungle
                     ",\"useMonuments\":" + false+ //
-                    ",\"useRavines\":" + false + //Si il y aura des failles ou non
+                    ",\"useRavines\":" + false + //S'il y aura des failles ou non
                     ",\"useWaterLakes\":" + false + //S'il y aura des lacs d'eau
                     ",\"waterLakeChance\":" + 2 + //La proba d'avoir des lacs d'eau 4 = vanilla
                     ",\"useLavaLakes\":" + false + //S'il y aura des lacs de lave ou non
@@ -263,7 +263,7 @@ public class EnmuV2 extends DemonsRoles {
                     event.getGamePlayerKiller().getRole().setMaxHealth(this.sommeilUltime.getRole().getMaxHealth());
                     event.getGamePlayerKiller().sendMessage("§7Bravo, vous avez vaincu§c "+victim.getPlayerName()+"§7 dans son sommeil, vous gagnez donc§a +§c1/2❤ permanent§7 ainsi qu'une utilisation de ce pouvoir, vous serez téléporté en dehors du rêve dans§c 10 secondes§7.");
                     this.sommeilUltime.setMaxUse(this.sommeilUltime.getMaxUse()+1);
-                    //Du coup la je vais tp QUE enmu
+                    //Du coup là je vais tp QUE enmu
                     new ReturnBackRunnable(this, event.getGamePlayerKiller(), false).runTaskTimerAsynchronously(this.sommeilUltime.getPlugin(), 0, 20);
                     endDuel();
                     if (victim.getRole() != null) {
@@ -315,7 +315,7 @@ public class EnmuV2 extends DemonsRoles {
                     victim.sendMessage("§7Vous avez perdu votre§c duel§7, pourtant il était à votre avantage... Tant pis vous allez ressusciter dans§c 10 secondes§7 en perdant§c 2❤ permanents");
                     this.enmuItems = event.getPlayer().getInventory().getContents();
                     this.enmuArmors = event.getPlayer().getInventory().getArmorContents();
-                    //Et la je tp les deux joueurs avec chacun sont propres runnable
+                    //Et là je tp les deux joueurs avec chacun son propre runnable
                     new ReturnBackRunnable(this, event.getGamePlayerKiller(), false).runTaskTimerAsynchronously(this.sommeilUltime.getPlugin(), 0, 20);
                     new ReturnBackRunnable(this, victim, true).runTaskTimerAsynchronously(this.sommeilUltime.getPlugin(), 0, 20);
                     event.setCancelled(true);
@@ -463,7 +463,7 @@ public class EnmuV2 extends DemonsRoles {
                     "",
                     "§8 • §fClic droit:§7 En §cvisant§7 un joueur, vous permet de l'§cendormir§7 pendant§c 8 secondes§7 (1x/10m)",
                     "",
-                    "§8 • §fClic gauche:§7 Vous permet d'endormir tout joueurs présent autour de vous dans un rayon de§c 30 blocs§7 pendant§c 3 secondes§7 (1x/10m)",
+                    "§8 • §fClic gauche:§7 Vous permet d'endormir tous les joueurs présents autour de vous dans un rayon de§c 30 blocs§7 pendant§c 3 secondes§7 (1x/10m)",
                     "",
                     "§7Un joueur§c endormi§7 ne peut pas bouger mais il peut être§c frappé§7,",
                     "§7Les§c démons§7 étant§c endormis§7 seront touchés§c 2x§7 moins longtemps (dont§a Nezuko§7)");
@@ -508,7 +508,7 @@ public class EnmuV2 extends DemonsRoles {
         private static class CliqueDroit extends Power {
 
             public CliqueDroit(@NonNull RoleBase role) {
-                super("§cEndormissement§7 (§fClique droit§7)", new Cooldown(60*10), role);
+                super("§cEndormissement§7 (§fClic droit§7)", new Cooldown(60*10), role);
                 setShowInDesc(false);
                 setTargetDistance(20);
             }
@@ -541,7 +541,7 @@ public class EnmuV2 extends DemonsRoles {
         private static class CliqueGauche extends Power {
 
             public CliqueGauche(@NonNull RoleBase role) {
-                super("§cEndormissement§7 (§fClique gauche§7)", new Cooldown(60*10), role);
+                super("§cEndormissement§7 (§fClic gauche§7)", new Cooldown(60*10), role);
                 setShowInDesc(false);
             }
 

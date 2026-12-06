@@ -195,7 +195,7 @@ public class GaaraV2 extends NSSoloRoles implements Listener{
                     }
                     if (defense.equals(Defense.SUSPENSION)) {
                         if (this.gaaraV2.reserve < 96) {
-                            player.sendMessage("§cIl vous faut§6 96§e sable§c minimum pour utiliser cette technique !");
+                            player.sendMessage("§cIl vous faut§6 96§e sables§c minimum pour utiliser cette technique !");
                             return false;
                         }
                         this.gaaraV2.reserve-=96/this.gaaraV2.divisor;
@@ -205,7 +205,7 @@ public class GaaraV2 extends NSSoloRoles implements Listener{
                     } else if (defense.equals(Defense.ARMURE)) {
                         // Le minimum ne s'applique qu'à l'activation : la désactivation doit toujours être possible
                         if (!this.armure && this.gaaraV2.reserve < 25) {
-                            player.sendMessage("§cIl vous faut§6 25§e sable§c minimum pour utiliser cette technique");
+                            player.sendMessage("§cIl vous faut§6 25§e sables§c minimum pour utiliser cette technique");
                             return false;
                         }
                         if (this.armurePower.checkUse(player, map)) {
@@ -432,21 +432,21 @@ public class GaaraV2 extends NSSoloRoles implements Listener{
                     }
                     if (this.attaque.equals(Attaque.TSUNAMI)) {
                         if (this.gaaraV2.reserve < 30) {
-                            player.sendMessage("§cIl vous faut§6 30§e sable§c minimum pour utiliser cette technique !");
+                            player.sendMessage("§cIl vous faut§6 30§e sables§c minimum pour utiliser cette technique !");
                             return false;
                         }
                         this.gaaraV2.reserve-=30/this.gaaraV2.divisor;
                         return this.tsunamiPower.checkUse(player, map);
                     } else if (this.attaque.equals(Attaque.SARCOPHAGE)) {
                         if (this.gaaraV2.reserve < 45) {
-                            player.sendMessage("§cIl vous faut§6 45§e sable§c minimum pour utiliser cette technique !");
+                            player.sendMessage("§cIl vous faut§6 45§e sables§c minimum pour utiliser cette technique !");
                             return false;
                         }
                         return this.sarcophagePower.checkUse(player, map);
 
                     } else if (this.attaque.equals(Attaque.LANCE)) {
                         if (this.gaaraV2.reserve < 64) {
-                            player.sendMessage("§cIl vous faut§6 64§e sable§c minimum pour utiliser cette technique !");
+                            player.sendMessage("§cIl vous faut§6 64§e sables§c minimum pour utiliser cette technique !");
                             return false;
                         }
                         this.gaaraV2.reserve-=64/this.gaaraV2.divisor;
@@ -500,12 +500,12 @@ public class GaaraV2 extends NSSoloRoles implements Listener{
             } else {
                 setTargetDistance(0);
                 if (this.attaque.equals(Attaque.LANCE)) {
-                    getShowCdRunnable().setCustomTexte("§cLance§7 est actuellement équiper");
+                    getShowCdRunnable().setCustomTexte("§cLance§7 est actuellement équipée");
                 } else if (this.attaque.equals(Attaque.TSUNAMI)) {
-                    getShowCdRunnable().setCustomTexte("§eTsunami de sable§7 est actuellement équiper");
+                    getShowCdRunnable().setCustomTexte("§eTsunami de sable§7 est actuellement équipé");
                 } else if (this.attaque.equals(Attaque.SARCOPHAGE)) {
                     setTargetDistance(10);
-                    getShowCdRunnable().setCustomTexte("§eSarcophage de sable§7 est actuellement équiper");
+                    getShowCdRunnable().setCustomTexte("§eSarcophage de sable§7 est actuellement équipé");
                 }
             }
         }

@@ -115,7 +115,7 @@ public class MakomoV2 extends SlayerRoles implements Listener{
                     return false;
                 }
                 if (!gameTarget.isAlive() || !gameTarget.isOnline()) {
-                    player.sendMessage("§cIl faut viser un joueur  !");
+                    player.sendMessage("§cIl faut viser un joueur !");
                     return false;
                 }
                 getRole().getGamePlayer().stun(39, false, false);

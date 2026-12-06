@@ -191,7 +191,7 @@ public class InosukeV2 extends SlayerRoles {
                     player.sendMessage("§b"+args[1]+"§c n'est pas connecté");
                     return false;}
             }
-            player.sendMessage("§cCette commande prend un joueur en entrer");
+            player.sendMessage("§cCette commande prend un joueur en entrée");
             return false;
         }
         private String getInformations(final Player target) {
@@ -209,7 +209,7 @@ public class InosukeV2 extends SlayerRoles {
                             "§a il a l'air "+
                             (target.hasPotionEffect(PotionEffectType.INCREASE_DAMAGE) ? "d'avoir l'effet" : "de ne pas avoir l'effet")+
                             "§c force§a et "+
-                            (target.hasPotionEffect(PotionEffectType.WEAKNESS) ? "d'avoir l'effet " : "de ne pas avoir l'effet")+
+                            (target.hasPotionEffect(PotionEffectType.WEAKNESS) ? "d'avoir l'effet" : "de ne pas avoir l'effet")+
                             "§7 faiblesse";
                     break;
                 case 2:

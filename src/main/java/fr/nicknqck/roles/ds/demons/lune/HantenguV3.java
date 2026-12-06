@@ -158,8 +158,8 @@ public class HantenguV3 extends DemonsRoles implements Listener {
 
         public ChoicePower(@NonNull RoleBase role) {
             super("Émotions", null, new ItemBuilder(Material.NETHER_STAR).setName("§cÉmotions"), role,
-                    "§7Vous ouvre un menu vous permettant de choisir une§c forme§7, chacune d'entre elles a leurs propres§c particularités§7 et",
-                    "§7leurs propres pouvoirs utilisable via un§c clic gauche§7 sur cet objet, chacun d'entre eux a un§c cooldown§7 de§c 2 minutes§7.",
+                    "§7Vous ouvre un menu vous permettant de choisir une§c forme§7, chacune d'entre elles a ses propres§c particularités§7 et",
+                    "§7ses propres pouvoirs utilisables via un§c clic gauche§7 sur cet objet, chacun d'entre eux a un§c cooldown§7 de§c 2 minutes§7.",
                     "",
                     "§8 -§c Sekido§7: ",
                     "",
@@ -171,7 +171,7 @@ public class HantenguV3 extends DemonsRoles implements Listener {
                     "§8 -§a Karaku§7: ",
                     "",
                     AllDesc.tab+"§7Vous donne l'effet§e Vitesse I§7 pendant le temps de la§c transformation§7 ainsi que l'insensibilité aux§c dégâts§7 de§a chute§7,",
-                    "§7également, pendant la transformation vous utiliser le \"§aUchiwa§7\".",
+                    "§7également, pendant la transformation vous pouvez utiliser le \"§aUchiwa§7\".",
                     "",
                     AllDesc.tab+"§aUchiwa§7: Tous les joueurs étant à moins de§c 50 blocs§7 et qui ne sont pas§c Muzan§7 seront téléportés§c 50 blocs§7 vers le haut.",
                     "",
@@ -225,7 +225,7 @@ public class HantenguV3 extends DemonsRoles implements Listener {
                     final FastInv fastInv = new FastInv(27, "§cÉmotions");
                     if (amountChoices == 0) {
                         fastInv.setItem(12, new ItemBuilder(Material.BLAZE_ROD).setName("§cSekido").toItemStack(), event -> {
-                            event.getWhoClicked().sendMessage("§7Vous avez choisi la forme \"§c Sekido§7\"");
+                            event.getWhoClicked().sendMessage("§7Vous avez choisi la forme \"§cSekido§7\"");
                             this.amountChoices++;
                             event.getWhoClicked().closeInventory();
                             this.leftClickPower = khakkharaPower;
@@ -558,7 +558,7 @@ public class HantenguV3 extends DemonsRoles implements Listener {
                             return;
                         }
 
-                        // Débloque progressivement les cercles : 1 cercle de plus toutes les 10 ticks
+                        // Débloque progressivement les cercles : 1 cercle de plus tous les 10 ticks
                         if (ticks % 10 == 0 && arcStep < 5) {
                             arcStep++;
                         }

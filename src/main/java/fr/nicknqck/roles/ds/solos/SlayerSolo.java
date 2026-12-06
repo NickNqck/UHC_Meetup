@@ -108,7 +108,7 @@ public class SlayerSolo extends DemonsSlayersRoles {
         new TripleMap<>(
                 new HoverEvent(HoverEvent.Action.SHOW_TEXT, new BaseComponent[]{
                     new TextComponent("§7En visant un joueur, permet de l'enfermer dans une boule de pierre\n" +
-                            "§7et de vous §ctéléporter§7 au dessus de cette dernière, également, vous donne§c 10 secondes§7 de§6 Haste II§7.")
+                            "§7et de vous §ctéléporter§7 au-dessus de cette dernière, également, vous donne§c 10 secondes§7 de§6 Haste II§7.")
                 }),
                 "§8Souffle de la Roche",
                 60*8-15
