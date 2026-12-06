@@ -170,6 +170,8 @@ public class MakomoV2 extends SlayerRoles implements Listener{
                         for (int z = (initZ-1); z <= (initZ+1); z++) {
                             for (int y = (initY-1); y <= (initY+1); y++) {
                                 final Block block = owner.getWorld().getBlockAt(x, y, z);
+                                // Seul l'air devient de l'eau : sinon le sol et les murs seraient retirés au nettoyage
+                                if (block.getType() != Material.AIR)continue;
                                 block.setType(Material.STATIONARY_WATER, true);
                                 this.liquefactionAccelere.blocks.add(block);
                             }
@@ -190,6 +192,8 @@ public class MakomoV2 extends SlayerRoles implements Listener{
                         target.sendMessage("§7Vous avez été touché par la§b liquéfaction§7 de§a Makomo§7.");
                         return;
                     }
+                    // Cible déconnectée : on passe directement au nettoyage de l'eau
+                    this.step = 3;
                 }
                 if (step == 3) {
                     for (final Block block : this.liquefactionAccelere.blocks) {
