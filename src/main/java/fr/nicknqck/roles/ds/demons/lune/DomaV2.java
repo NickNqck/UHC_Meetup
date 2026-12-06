@@ -3,6 +3,7 @@ package fr.nicknqck.roles.ds.demons.lune;
 import fr.nicknqck.GameState;
 import fr.nicknqck.Main;
 import fr.nicknqck.enums.Roles;
+import fr.nicknqck.events.custom.GameEndEvent;
 import fr.nicknqck.events.custom.roles.PowerActivateEvent;
 import fr.nicknqck.player.GamePlayer;
 import fr.nicknqck.roles.builder.AutomaticDesc;
@@ -26,6 +27,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
+import org.bukkit.block.BlockState;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -36,6 +38,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 
 import javax.annotation.Nonnull;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
 
@@ -78,7 +81,10 @@ public class DomaV2 extends DemonsRoles {
         addPower(new GeleProgressif(this));
         givePotionEffect(new PotionEffect(PotionEffectType.INCREASE_DAMAGE, 60, 0,  false, false), EffectWhen.NIGHT);
     }
-    private static class ZoneDeGlacePower extends ItemPower {
+    private static class ZoneDeGlacePower extends ItemPower implements Listener {
+
+        // Blocs d'origine remplacés par la glace, remis en place à la fin de la partie (clé = position du bloc)
+        private final Map<Location, BlockState> originalBlocks = new LinkedHashMap<>();
 
         public ZoneDeGlacePower(@NonNull RoleBase role) {
             super("Zone de glace", new Cooldown(60*10), new ItemBuilder(Material.NETHER_STAR).setName("§bZone de glace§f"), role,
@@ -87,6 +93,25 @@ public class DomaV2 extends DemonsRoles {
                     "§7Si une personne reste dans cette§c zone§7 pendant plus de§c 5 secondes§7, elle aura de la§b glace§7 à ses pieds",
                     "",
                     "§7Lorsque la§c zone§7 expire, tous les joueurs ayant eu de la§b glace§7 à leurs§c pieds§7 obtiendront§c 30 secondes§7 de§c Lenteur II§7.");
+            EventUtils.registerRoleEvent(this);
+        }
+
+        private void setIce(@NonNull final Block block) {
+            final Location location = block.getLocation();
+            // On ne garde que le tout premier état du bloc, pas une glace déjà posée par une zone précédente
+            if (!this.originalBlocks.containsKey(location)) {
+                this.originalBlocks.put(location, block.getState());
+            }
+            block.setType(Material.PACKED_ICE);
+        }
+
+        @EventHandler
+        private void onEndGame(final GameEndEvent event) {
+            for (final BlockState state : this.originalBlocks.values()) {
+                if (Bukkit.getWorld(state.getWorld().getUID()) == null) continue;
+                state.update(true, false);
+            }
+            this.originalBlocks.clear();
         }
 
         @Override
@@ -135,7 +160,7 @@ public class DomaV2 extends DemonsRoles {
                             for (int z = -2; z <= 2; z++) {
                                 Block block = loc.clone().add(x, 0, z).getBlock();
                                 if (block.getType().equals(Material.AIR)) block = loc.clone().add(x, -1, z).getBlock();
-                                block.setType(Material.PACKED_ICE);
+                                this.zoneDeGlacePower.setIce(block);
                             }
                         }
                     }
