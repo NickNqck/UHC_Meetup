@@ -167,6 +167,7 @@ public class KillerBeeV2 extends ShinobiRoles implements Listener {
             }
             final Player player = (Player) event.getEntity().getShooter();
             if (!player.getUniqueId().equals(getRole().getPlayer()))return;//donc le lanceur est mon KillerBee
+            if (!getItem().isSimilar(player.getItemInHand()))return;// une canne à pêche normale reste utilisable
             if (this.killerBeeV2.hashibiPower == null)return;
             if (!this.killerBeeV2.hashibiPower.getCooldown().isInCooldown()) {
                 player.sendMessage("§cIl faut être sous l'effet de§a Gyuki§c pour utiliser ce pouvoir !");
