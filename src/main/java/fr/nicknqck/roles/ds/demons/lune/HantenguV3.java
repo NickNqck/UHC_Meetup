@@ -166,7 +166,7 @@ public class HantenguV3 extends DemonsRoles implements Listener {
                     AllDesc.tab+"§7Vous donne l'effet§c Force I§7 pendant le temps de la§c transformation§7, également pendant la transformation vous pouvez utiliser le \"§cKhakkhara§7\".",
                     "",
                     AllDesc.tab+"§cKhakkhara§7: Tous les joueurs étant à moins de§c 50 blocs§7 et qui ne sont pas des§c démons§7 seront touchés par un§e éclair§7,",
-                    "§7ce qui leur donnera§c Slowness IV§7 et§c Blindness IV§7 pendant§c 5 secondes§7, ils perdront aussi§c 1,5❤§7 de§c dégâts§7.",
+                    "§7ce qui leur donnera§c Slowness IV§7 et§c Blindness IV§7 pendant§c 5 secondes§7, ils perdront aussi§c 2❤§7 de§c dégâts§7.",
                     "",
                     "§8 -§a Karaku§7: ",
                     "",
