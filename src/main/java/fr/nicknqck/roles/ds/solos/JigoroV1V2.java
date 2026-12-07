@@ -333,7 +333,7 @@ public class JigoroV1V2 extends DemonsSlayersRoles implements Listener, RoleCust
         public boolean onUse(@NonNull Player player, @NonNull Map<String, Object> map) {
             if (getInteractType().equals(InteractType.INTERACT)) {
                 player.sendMessage("§7Vous avez§a activé§7 votre§e Zone de Foudre§7.");
-                new ZoneRunnable(this).runTaskTimerAsynchronously(getPlugin(), 0, 20);
+                new ZoneRunnable(this).runTaskTimer(getPlugin(), 0, 20);
                 return true;
             }
             return false;
@@ -376,7 +376,7 @@ public class JigoroV1V2 extends DemonsSlayersRoles implements Listener, RoleCust
                             player.getWorld().strikeLightningEffect(player.getLocation());
                             player.setHealth(Math.max(1.0, player.getHealth()-3));
                             this.amountFoudroyed++;
-                            if (this.amountFoudroyed == 3) {
+                            if (this.amountFoudroyed % 3 == 0) {
                                 this.timeLeft++;
                                 owner.sendMessage("§7La durée de votre§e Zone de Foudre§7 a été§c augmentée§7 de§c 1 seconde§7.");
                             }
