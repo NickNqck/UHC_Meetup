@@ -347,7 +347,7 @@ public class MuzanV2 extends DemonsRoles implements Listener {
                             Bukkit.getScheduler().runTask(this.regenPower.getPlugin(), () -> owner.setHealth(Math.min(owner.getMaxHealth(), owner.getHealth()+1.0)));
                         }
                     }
-                    this.timeLeft = 10;
+                    this.timeLeft = 9;
                     return;
                 }
                 timeLeft--;
