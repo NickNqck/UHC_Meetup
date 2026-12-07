@@ -123,7 +123,7 @@ public class KarinV2 extends OrochimaruRoles {
                     "",
                     "§7Si vous utilisez plusieurs fois ce§c pouvoir§7 en moins de§c 60 secondes§7,",
                     "§7vous perdrez§c 1/2❤ permanent§7.");
-            new MorsureRunnable(this).runTaskTimerAsynchronously(getPlugin(), 20, 20);
+            new MorsureRunnable(this).runTaskTimer(getPlugin(), 20, 20);
         }
 
         @Override
@@ -178,7 +178,7 @@ public class KarinV2 extends OrochimaruRoles {
                     "§8 -§c 2 minutes§7 si la personne a pour camp d'origine "+TeamList.Orochimaru.getName(),
                     "§8 -§c 5 minutes§7 pour les autres camps");
             knowRunnable = new KnowRunnable(this);
-            this.knowRunnable.runTaskTimerAsynchronously(getPlugin(), 100, 20);
+            this.knowRunnable.runTaskTimer(getPlugin(), 100, 20);
         }
 
         @Override

@@ -87,7 +87,7 @@ public class MinatoV2 extends HShinobiRoles {
         addPower(new ArcHiraishin(this), true);
         addPower(new Rasengan(this), true);
         addPower(new BalisesPermanentes(this), true);
-        new NarutoRunnable(this).runTaskTimerAsynchronously(Main.getInstance(), 1, 20);
+        new NarutoRunnable(this).runTaskTimer(Main.getInstance(), 1, 20);
     }
     private static class NarutoRunnable extends BukkitRunnable {
 

@@ -86,7 +86,7 @@ public class DakiV2 extends DemonsRoles {
                     "",
                     "§4!§c Si§4 Gyutaro§c est§4 mort§c alors vous aurez d'office§e Speed I§c pendant les§4 3 minutes§4 !");
             EventUtils.registerRoleEvent(this);
-            Bukkit.getScheduler().runTaskLaterAsynchronously(getPlugin(), () -> {
+            Bukkit.getScheduler().runTaskLater(getPlugin(), () -> {
                 if (!GameState.getInstance().getAttributedRole().contains(Roles.Gyutaro)) {
                     getRole().getGamePlayer().sendMessage("§cGyutaro§7 n'est pas dans la partie, il sera considéré comme étant mort.");
                     this.gyutaroDead = true;
@@ -98,7 +98,7 @@ public class DakiV2 extends DemonsRoles {
         public boolean onUse(@NonNull Player player, @NonNull Map<String, Object> map) {
             if (getInteractType().equals(InteractType.INTERACT)) {
                 player.sendMessage("§7Votre§a Troisième Oeil§7 s'éveille...");
-                new SpeedRunnable(this).runTaskTimerAsynchronously(getPlugin(), 0, 20);
+                new SpeedRunnable(this).runTaskTimer(getPlugin(), 0, 20);
                 return true;
             }
             return false;

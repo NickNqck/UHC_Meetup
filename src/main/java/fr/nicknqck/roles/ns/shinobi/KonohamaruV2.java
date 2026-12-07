@@ -162,7 +162,7 @@ public class KonohamaruV2 extends ShinobiRoles implements Listener {
         private NarutoRunnable(KonohamaruV2 konohamaru, GameState gameState) {
             this.konohamaru = konohamaru;
             this.gameState = gameState;
-            runTaskTimerAsynchronously(Main.getInstance(), 20, 20);
+            runTaskTimer(Main.getInstance(), 20, 20);
         }
 
         @Override

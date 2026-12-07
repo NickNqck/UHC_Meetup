@@ -95,7 +95,7 @@ public class KinkakuV2 extends KumogakureRole {
         private EffectGiver(@NonNull final GameState gameState,@NonNull final KinkakuV2 kinkakuV2) {
             this.gameState = gameState;
             this.kinkakuV2 = kinkakuV2;
-            runTaskTimerAsynchronously(Main.getInstance(), 0, 20);
+            runTaskTimer(Main.getInstance(), 0, 20);
         }
 
         @Override
@@ -183,7 +183,7 @@ public class KinkakuV2 extends KumogakureRole {
                     if (gamePlayer != null && gamePlayer.check()) {
                         player.sendMessage("§7Les effets du§e vase d'ambre§7 vont essayer de toucher§c "+target.getName()+"§7.");
                         target.sendMessage("§6Kinkaku§7 essaie de vous§a purifier§7 avec son§e Vase d'ambre§7, si vous utilisez un§c pouvoir§7 dans la prochaine§c minute§7, vous ne pourrez plus en utiliser pendant§c 10 minutes§7.");
-                        new VaseRunnable(this, gamePlayer).runTaskTimerAsynchronously(getPlugin(), 0, 20);
+                        new VaseRunnable(this, gamePlayer).runTaskTimer(getPlugin(), 0, 20);
                         return true;
                     } else {
                         player.sendMessage("§cImpossible de viser§4 "+target.getName());

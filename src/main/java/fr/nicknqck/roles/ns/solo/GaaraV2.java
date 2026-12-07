@@ -328,7 +328,7 @@ public class GaaraV2 extends NSSoloRoles implements Listener{
                     this.suspensionPower = suspensionPower;
                     this.player = player;
                     this.tapisSableEffect = new TapisSableEffect(20*20, EnumParticle.REDSTONE, 255, 183, 0);
-                    runTaskTimerAsynchronously(Main.getInstance(), 0, 1);
+                    runTaskTimer(Main.getInstance(), 0, 1);
                     this.tapisSableEffect.start(player);
                 }
 

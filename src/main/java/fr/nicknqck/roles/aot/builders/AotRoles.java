@@ -35,7 +35,7 @@ public abstract class AotRoles extends RoleBase {
     public AotRoles(UUID player) {
         super(player);
         gazAmount= 100.0;
-        new RodCooldownRunnable(this).runTaskTimerAsynchronously(Main.getInstance(), 0, 20);
+        new RodCooldownRunnable(this).runTaskTimer(Main.getInstance(), 0, 20);
         actualTridiCooldown = -1;
     }
     public void onAotCommands(String arg, String[] args, GameState gameState) {}

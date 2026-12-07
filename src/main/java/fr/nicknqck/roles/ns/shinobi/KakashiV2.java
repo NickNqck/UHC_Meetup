@@ -123,7 +123,7 @@ public class KakashiV2 extends HShinobiRoles implements IRoleGotSubWorld {
                     "§7en cliquant sur la tête d'un de ces joueurs",
                     "§7vous obtiendrez à nouveau les effets permanents de la cible (vous retire vos effets actuels).",
                     "");
-            new SharinganRunnable(this).runTaskTimerAsynchronously(getPlugin(), 100, 20);
+            new SharinganRunnable(this).runTaskTimer(getPlugin(), 100, 20);
             EventUtils.registerRoleEvent(this);
         }
 

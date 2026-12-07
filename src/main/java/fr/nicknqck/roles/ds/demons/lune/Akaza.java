@@ -62,9 +62,9 @@ public class Akaza extends DemonsRoles implements Listener {
 		this.desc = desc.getText();
 		givePotionEffect(new PotionEffect(PotionEffectType.INCREASE_DAMAGE, Integer.MAX_VALUE, 0, false, false), EffectWhen.PERMANENT);
 		this.runnable = new AkazaPilierRunnable(this);
-		this.runnable.runTaskTimerAsynchronously(Main.getInstance(), 0, 20);
+		this.runnable.runTaskTimer(Main.getInstance(), 0, 20);
 		EventUtils.registerEvents(this);
-		Bukkit.getScheduler().runTaskLaterAsynchronously(Main.getInstance(), () -> {
+		Bukkit.getScheduler().runTaskLater(Main.getInstance(), () -> {
 			int amount = 5;
 			for (GamePlayer gamePlayer : gameState.getGamePlayer().values()) {
                 if (gamePlayer.getRole() instanceof DemonsRoles) {

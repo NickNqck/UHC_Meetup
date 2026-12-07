@@ -349,7 +349,7 @@ public class Sai extends ShinobiRoles implements Listener {
                     this.gameCible = gameCible;
                     this.distanceMax = this.gameCible.getLastLocation().distance(this.sourisMessager.getRole().getGamePlayer().getLastLocation());
                     this.distanceParcouru = 0.0;
-                    runTaskTimerAsynchronously(this.sourisMessager.getPlugin(), 0, 20);
+                    runTaskTimer(this.sourisMessager.getPlugin(), 0, 20);
                 }
 
                 @Override
@@ -505,7 +505,7 @@ public class Sai extends ShinobiRoles implements Listener {
                                 return false;
                             }
                             player.sendMessage("§7Le "+getName()+"§7 a commencé, restez§c 10 secondes§7 proche de§a "+gamePlayer.getPlayerName()+"§7 pour que ce soit définitif§7.");
-                            new ScellementRunnable(this, gamePlayer).runTaskTimerAsynchronously(getPlugin(), 1, 20);
+                            new ScellementRunnable(this, gamePlayer).runTaskTimer(getPlugin(), 1, 20);
                             return true;
                         }
                     }

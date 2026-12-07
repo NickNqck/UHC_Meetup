@@ -257,7 +257,7 @@ public class MuzanV2 extends DemonsRoles implements Listener {
                     this.roleTarget = roleTarget;
                     this.timeRemaining = Main.getInstance().getGameConfig().getDemonSlayerConfig().getInfectionTime();
                     roleInfecteur.getGamePlayer().getActionBarManager().addToActionBar("infection.timer", "§bTemps avant§c infection§b: "+ this.timeRemaining);
-                    runTaskTimerAsynchronously(Main.getInstance(), 0, 20);
+                    runTaskTimer(Main.getInstance(), 0, 20);
                 }
 
                 @Override
@@ -331,7 +331,7 @@ public class MuzanV2 extends DemonsRoles implements Listener {
                 this.gameState = gameState;
                 this.uuid = uuid;
                 this.regenPower = regenPower;
-                runTaskTimerAsynchronously(regenPower.getPlugin(), 0, 20);
+                runTaskTimer(regenPower.getPlugin(), 0, 20);
             }
 
             @Override
