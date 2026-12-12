@@ -97,7 +97,7 @@ public class HotaruV2 extends SlayerRoles {
                     if (gamePlayer != null) {
                         if (gamePlayer.getRole() != null && gamePlayer.getRole() instanceof DemonsSlayersRoles) {
                             if (((DemonsSlayersRoles) gamePlayer.getRole()).isHasblade()){
-                                player.sendMessage("§7"+gamePlayer.getPlayerName() + " possède la lame de " + ((DemonsSlayersRoles) gamePlayer.getRole()).getLames() + ".");
+                                player.sendMessage("§7"+gamePlayer.getPlayerName() + " possède la lame de " + ((DemonsSlayersRoles) gamePlayer.getRole()).getLames().getName() + "§7.");
                             } else {
                                 player.sendMessage("§7"+gamePlayer.getPlayerName() + " ne possède pas de lame.");
                             }
