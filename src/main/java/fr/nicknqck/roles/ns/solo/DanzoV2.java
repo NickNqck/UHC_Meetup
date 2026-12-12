@@ -327,7 +327,8 @@ public class DanzoV2 extends NSSoloRoles implements Listener {
             this.danzo = role;
             this.gamePlayer = gamePlayer;
             this.gameState = role.getGameState();
-            runTaskTimerAsynchronously(Main.getInstance(), 20, 20);
+            // Synchrone : la recherche des joueurs proches utilise l'API Bukkit
+            runTaskTimer(Main.getInstance(), 20, 20);
         }
 
         @Override
