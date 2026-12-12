@@ -1,5 +1,6 @@
 package fr.nicknqck.roles.ds.solos.jigorov2;
 
+import fr.nicknqck.Main;
 import fr.nicknqck.GameState;
 import fr.nicknqck.enums.Roles;
 import fr.nicknqck.events.ds.JigoroV2ChoosePacteEvent;
@@ -90,7 +91,12 @@ public class JigoroV2 extends DemonsSlayersRoles {
 		@Override
 		public boolean onUse(@NonNull Player player, @NonNull Map<String, Object> map) {
 			if (getInteractType().equals(InteractType.INTERACT)) {
+				// Le Speed I permanent est réappliqué chaque seconde (force) : on le retire pendant le Speed III puis on le rend
+				final RoleBase current = getRole().getGamePlayer().getRole();
+				final PotionEffect permaSpeed = new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 0, false, false);
+				current.getEffects().remove(permaSpeed, EffectWhen.PERMANENT);
 				getRole().givePotionEffect(new PotionEffect(PotionEffectType.SPEED, 20 * 60, 2, false, false), EffectWhen.NOW);
+				Bukkit.getScheduler().runTaskLater(Main.getInstance(), () -> current.givePotionEffect(permaSpeed, EffectWhen.PERMANENT), 20 * 60);
 				return true;
 			}
 			return false;
@@ -163,6 +169,8 @@ public class JigoroV2 extends DemonsSlayersRoles {
 				return;
 			}
 			if (!event.getJigoro().getUniqueId().equals(getRole().getPlayer())) return;
+			// Clic sur un objet qui n'est pas un pacte (vitre, inventaire du joueur) : rien n'est choisi
+			if (event.getPacte() == JigoroV2ChoosePacteEvent.Pacte.NON_CHOISIS) return;
 			final Player owner = event.getJigoro();
 			final GameState gameState = getRole().getGameState();
 			switch (event.getPacte()) {
