@@ -155,10 +155,12 @@ public class MakomoV2 extends SlayerRoles implements Listener{
                 final Player owner = Bukkit.getPlayer(gameOwner.getUuid());
                 if (owner == null)return;
                 if (step == 0) {
-                    owner.getLocation().getBlock().setType(Material.STATIONARY_WATER, true);
-                    owner.getEyeLocation().getBlock().setType(Material.STATIONARY_WATER, true);
-                    this.liquefactionAccelere.blocks.add(owner.getLocation().getBlock());
-                    this.liquefactionAccelere.blocks.add(owner.getEyeLocation().getBlock());
+                    // Seul l'air devient de l'eau : sinon neige, dalle, herbe... seraient retirées au nettoyage
+                    for (final Block block : new Block[]{owner.getLocation().getBlock(), owner.getEyeLocation().getBlock()}) {
+                        if (block.getType() != Material.AIR)continue;
+                        block.setType(Material.STATIONARY_WATER, true);
+                        this.liquefactionAccelere.blocks.add(block);
+                    }
                     this.step++;
                     return;
                 }
@@ -183,8 +185,11 @@ public class MakomoV2 extends SlayerRoles implements Listener{
                 if (step == 2) {
                     final Player target = Bukkit.getPlayer(this.gameTarget.getUuid());
                     if (target != null) {
-                        target.getLocation().getBlock().setType(Material.STATIONARY_WATER, true);
-                        this.liquefactionAccelere.blocks.add(target.getLocation().getBlock());
+                        final Block targetBlock = target.getLocation().getBlock();
+                        if (targetBlock.getType() == Material.AIR) {
+                            targetBlock.setType(Material.STATIONARY_WATER, true);
+                            this.liquefactionAccelere.blocks.add(targetBlock);
+                        }
                         owner.teleport(target);
                         owner.sendMessage("§7Votre§b liquéfaction§7 a atteint§c "+target.getDisplayName()+"§7.");
                         this.step++;
