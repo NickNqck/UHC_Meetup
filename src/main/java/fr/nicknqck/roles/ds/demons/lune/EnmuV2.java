@@ -483,6 +483,8 @@ public class EnmuV2 extends DemonsRoles {
             if (getInteractType().equals(InteractType.INTERACT)) {
                 PlayerInteractEvent event = (PlayerInteractEvent) map.get("event");
                 if (event.getAction().name().contains("RIGHT")) {
+                    // Avec Lunar, le sous-pouvoir ne vise pas lui-même : on lui transmet la cible de l'item
+                    this.cliqueDroit.setTarget(this.getTarget());
                     return this.cliqueDroit.checkUse(player, map);
                 } else if (event.getAction().name().contains("LEFT")) {
                     return this.cliqueGauche.checkUse(player, map);
