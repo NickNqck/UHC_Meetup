@@ -309,7 +309,7 @@ public class JigoroV1V2 extends DemonsSlayersRoles implements Listener, RoleCust
                     return;
                 }
                 if (this.timeLeft == 0) {
-                    Bukkit.getScheduler().runTask(Main.getInstance(), () -> this.power.getRole().givePotionEffect(new PotionEffect(PotionEffectType.SPEED, 80, 0, false, false), EffectWhen.PERMANENT));
+                    Bukkit.getScheduler().runTask(Main.getInstance(), () -> this.power.getRole().givePotionEffect(new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 0, false, false), EffectWhen.PERMANENT));
                     cancel();
                     return;
                 }
