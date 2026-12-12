@@ -227,10 +227,10 @@ public class JigoroV2 extends DemonsSlayersRoles {
 			owner.closeInventory();
 		}
 		private KaigakuV2 findKaigaku(@NonNull final GameState gameState) {
-			for (final UUID u : gameState.getInGamePlayers()) {//p = les gens en jeux
+			for (final UUID u : gameState.getInGamePlayers()) {//p = les gens en jeu
 				final Player p = Bukkit.getPlayer(u);
 				if (p == null) continue;
-				if (!gameState.hasRoleNull(u)) { //vérifie que p a un role
+				if (!gameState.hasRoleNull(u)) { //vérifie que p a un rôle
 					if (gameState.getGamePlayer().get(p.getUniqueId()).getRole() instanceof KaigakuV2) {//si p est kaigaku
                         return (KaigakuV2) gameState.getGamePlayer().get(p.getUniqueId()).getRole();
 					}
@@ -239,10 +239,10 @@ public class JigoroV2 extends DemonsSlayersRoles {
 			return null;
 		}
 		private ZenItsuV2 findZenItsu(@NonNull final GameState gameState) {
-			for (final UUID u : gameState.getInGamePlayers()) {//p = les gens en jeux
+			for (final UUID u : gameState.getInGamePlayers()) {//p = les gens en jeu
 				final Player p = Bukkit.getPlayer(u);
 				if (p == null) continue;
-				if (!gameState.hasRoleNull(u)) {//vérifie que p a un role
+				if (!gameState.hasRoleNull(u)) {//vérifie que p a un rôle
 					if (gameState.getGamePlayer().get(u).getRole() instanceof ZenItsuV2) {//si p est ZenItsu
                         return (ZenItsuV2) gameState.getGamePlayer().get(u).getRole();
 					}

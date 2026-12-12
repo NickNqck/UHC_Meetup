@@ -278,13 +278,13 @@ public class Inventories {
 
                     inv.setItem(4, GUIItems.getSelectBackMenu());
 
-                    inv.setItem(10, new ItemBuilder(Material.BOW).setName("§rCooldown Equipement Tridimentionnel").setLore("§fCooldownActuel: "+Main.getInstance().getGameConfig().getAotConfig().getTridiCooldown()).toItemStack());
+                    inv.setItem(10, new ItemBuilder(Material.BOW).setName("§rCooldown Équipement Tridimensionnel").setLore("§fCooldown actuel : "+Main.getInstance().getGameConfig().getAotConfig().getTridiCooldown()).toItemStack());
                     if (Main.getInstance().getGameConfig().getAotConfig().isRodTridimenssionel()) {
-                        inv.setItem(11, new ItemBuilder(Material.FISHING_ROD).setName("§rEquipement Tridimentionnel").setLore("§fEquipement actuel:§l Rod Tridimensionnelle").toItemStack());
+                        inv.setItem(11, new ItemBuilder(Material.FISHING_ROD).setName("§rÉquipement Tridimensionnel").setLore("§fÉquipement actuel :§l Rod Tridimensionnelle").toItemStack());
                     }else {
-                        inv.setItem(11, new ItemBuilder(Material.BOW).setName("§rEquipement Tridimentionnel").setLore("§fÉquipement actuel:§l Arc Tridimensionnel").toItemStack());
+                        inv.setItem(11, new ItemBuilder(Material.BOW).setName("§rÉquipement Tridimensionnel").setLore("§fÉquipement actuel:§l Arc Tridimensionnel").toItemStack());
                     }
-                    inv.setItem(12, new ItemBuilder(Material.LAVA_BUCKET).setName("§r§6Lave§f pour les titans (transformé)").setLore(Main.getInstance().getGameConfig().getAotConfig().isLaveTitans() ? "§aActivé" : "§cDésactivé").toItemStack());
+                    inv.setItem(12, new ItemBuilder(Material.LAVA_BUCKET).setName("§r§6Lave§f pour les titans (transformés)").setLore(Main.getInstance().getGameConfig().getAotConfig().isLaveTitans() ? "§aActivé" : "§cDésactivé").toItemStack());
                     this.clearRoleInventory(inv);
                 }
             }

@@ -135,7 +135,7 @@ public class ObitoV2 extends JubiRoles implements ISAkatsukiChief, IUncompatible
                         amountUchiwa++;
                     }
                 }
-                if (amountUchiwa == 1) {//1 parce que Obito lui même est un Uchiwa (。_。)
+                if (amountUchiwa == 1) {//1 parce que Obito lui-même est un Uchiwa (。_。)
                     getRole().removePower(this);
                     this.getRole().addPower(new SusanoPower(this.getRole()), true);
                     this.getRole().getGamePlayer().sendMessage("§7Vous avez reçu le§c§l Susanô");

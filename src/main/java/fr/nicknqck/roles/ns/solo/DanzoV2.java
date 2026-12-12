@@ -119,7 +119,7 @@ public class DanzoV2 extends NSSoloRoles implements Listener {
                 }
             }
             if (nmbUchiwa == 0){
-                getGamePlayer().sendMessage("§7Il n'y a pas de§c Uchiwa§7 dans la partie, vous obtenez donc directement l'effet§c Résistance I permanent");
+                getGamePlayer().sendMessage("§7Il n'y a pas d'§cUchiwa§7 dans la partie, vous obtenez donc directement l'effet§c Résistance I permanent");
                 givePotionEffect(this.resistance, EffectWhen.PERMANENT);
                 this.killUchiwa = true;
             }

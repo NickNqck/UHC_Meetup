@@ -300,7 +300,7 @@ public class InoV2 extends ShinobiRoles {
                 }
                 if (!Loc.getNearbyGamePlayers(this.gameTarget.getLastLocation(), 15).contains(this.gamePlayer)) {
                     this.gamePlayer.teleport(this.gameTarget.getLastLocation());
-                    gamePlayer.sendMessage("§cImpossible de s'éloigner de votre cible.");
+                    gamePlayer.sendMessage("§cImpossible de vous éloigner de votre cible.");
                 }
                 this.timeLeft--;
             }

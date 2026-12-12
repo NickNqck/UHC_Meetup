@@ -146,7 +146,7 @@ public class PersonalScoreboard {
     		objectiveSign.setLine(4, "§a");
     		objectiveSign.setLine(5, premsg+"§fDurée: "+StringUtils.secondsTowardsBeautifulinScoreboard(this.gameState.getInGameTime()));
     		if (Main.getInstance().getGameConfig().isPvpEnable()) {
-    			objectiveSign.setLine(6, premsg+"§fPvP:§c Activée");
+    			objectiveSign.setLine(6, premsg+"§fPvP:§c Activé");
     		} else {
 				objectiveSign.setLine(6, premsg+"§fPvP:§c "+ StringUtils.secondsTowardsBeautifulinScoreboard(this.gameState.getActualPvPTimer()));
 			}

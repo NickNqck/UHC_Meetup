@@ -107,7 +107,7 @@ public class Shino extends ShinobiRoles {
                 new RinkaichuRunnable(this).runTaskTimerAsynchronously(getPlugin(), 0, 20);
             } else {
                 this.activate = false;
-                player.sendMessage("§7Vos insectes§a Rinkaichu§7 se sépare de vous.");
+                player.sendMessage("§7Vos insectes§a Rinkaichu§7 se séparent de vous.");
             }
             return true;
         }

@@ -80,7 +80,7 @@ public class NsCommands implements CommandExecutor {
 						}
 					}
 					if (genie.isEmpty() && intelligent.isEmpty() && moyenne.isEmpty() && peu.isEmpty()) {
-						sender.sendMessage("§7Aucune personne n'a de rôle venant de l'univers de§a Naruto§7 n'est présent en jeu/vie");
+						sender.sendMessage("§7Aucune personne ayant un rôle venant de l'univers de§a Naruto§7 n'est présente en jeu/en vie");
 						return true;
 					}
 					sender.sendMessage("§7Voici la liste des§c rôles§7 avec leur§a intelligence§7:");

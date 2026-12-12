@@ -67,13 +67,13 @@ public class InventoryConfig implements Listener {
                         if (Main.getInstance().getGameConfig().getStuffConfig().getNmbGap() != 64) {
                             Main.getInstance().getGameConfig().getStuffConfig().setNmbGap(Main.getInstance().getGameConfig().getStuffConfig().getNmbGap()+1);
                         } else {
-                            player.sendMessage("Vous avez déjà atteint le nombre maximum de Pomme en Or ("+ ChatColor.GOLD+"64"+ChatColor.RESET+")");
+                            player.sendMessage("Vous avez déjà atteint le nombre maximum de pommes en or ("+ ChatColor.GOLD+"64"+ChatColor.RESET+")");
                         }
                     } else if (action.equals(InventoryAction.PICKUP_HALF)) {
                         if (Main.getInstance().getGameConfig().getStuffConfig().getNmbGap() != Main.getInstance().getGameConfig().getStuffConfig().getMinGap()) {
                             Main.getInstance().getGameConfig().getStuffConfig().setNmbGap(Main.getInstance().getGameConfig().getStuffConfig().getNmbGap()-1);
                         } else {
-                            player.sendMessage("Vous avez déjà atteint le nombre minimum de Pomme en Or ("+ChatColor.GOLD+"12"+ChatColor.RESET+")");
+                            player.sendMessage("Vous avez déjà atteint le nombre minimum de pommes en or ("+ChatColor.GOLD+"12"+ChatColor.RESET+")");
                         }
                     }
                 }
@@ -129,13 +129,13 @@ public class InventoryConfig implements Listener {
                     if (Main.getInstance().getGameConfig().getStuffConfig().getPearl() == 0) {
                         Main.getInstance().getGameConfig().getStuffConfig().setPearl(1);
                     } else {
-                        player.sendMessage("Vous avez déjà atteint la limite maximum d'ender pearl");
+                        player.sendMessage("Vous avez déjà atteint la limite maximale d'ender pearls");
                     }
                 } else if (action.equals(InventoryAction.PICKUP_HALF)) {
                     if (Main.getInstance().getGameConfig().getStuffConfig().getPearl() == 1) {
                         Main.getInstance().getGameConfig().getStuffConfig().setPearl(0);
                     } else {
-                        player.sendMessage("Vous avez déjà atteint la limite minimum d'ender pearl");
+                        player.sendMessage("Vous avez déjà atteint la limite minimale d'ender pearls");
                     }
                 }
             }
