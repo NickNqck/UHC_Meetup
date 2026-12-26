@@ -22,7 +22,6 @@ import lombok.NonNull;
 import net.md_5.bungee.api.chat.TextComponent;
 import net.minecraft.server.v1_8_R3.EnumParticle;
 import org.bukkit.Bukkit;
-import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -109,11 +108,11 @@ public class KonohamaruV2 extends ShinobiRoles implements Listener {
                 if (!(event.getEntity() instanceof Player))return false;
                 ((Player) event.getEntity()).setHealth(Math.max(1.0, ((Player) event.getEntity()).getHealth()-4.0));
                 MathUtil.sendParticle(EnumParticle.EXPLOSION_LARGE, event.getEntity().getLocation());
-                Location loc = event.getEntity().getLocation().clone();
-                loc.setX(loc.getX()+Math.cos(Math.toRadians(-(((Player)event.getEntity())).getEyeLocation().getYaw()+90)));
-                loc.setZ(loc.getZ()+Math.sin(Math.toRadians(((Player)event.getEntity()).getEyeLocation().getYaw()-90)));
-                loc.setPitch(0);
-                event.getEntity().setVelocity(loc.getDirection().multiply(3.0));
+                // repousse la cible à l'opposé de Konohamaru (et non dans la direction où regarde la cible)
+                org.bukkit.util.Vector push = event.getEntity().getLocation().toVector().subtract(player.getLocation().toVector()).setY(0);
+                if (push.lengthSquared() < 1.0E-4) push = player.getLocation().getDirection().setY(0);
+                if (push.lengthSquared() < 1.0E-4) push = new org.bukkit.util.Vector(1, 0, 0);
+                event.getEntity().setVelocity(push.normalize().multiply(3.0));
                 player.sendMessage("§aRASENGAN !");
                 event.getEntity().sendMessage("§7Vous avez été touché par un§a Rasengan");
                 event.setCancelled(true);
