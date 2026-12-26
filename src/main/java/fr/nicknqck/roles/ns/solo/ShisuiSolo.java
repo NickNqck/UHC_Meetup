@@ -141,6 +141,8 @@ public class ShisuiSolo extends NSSoloRoles implements Listener, IUchiwa {
     }
     @EventHandler
     private void onStartIzanami(@NonNull final IzanamiStartEvent event) {//Toutes ces choses pour ne pas avoir certaines missions
+        // seul l'Izanami de Shisui est concerné, pas celui d'Itachi, d'Obito ou de Sasuke
+        if (event.getUser() == null || !event.getUser().getUuid().equals(getPlayer())) return;
         @NonNull final List<IzanamiV2.MissionUser> muLIST = new ArrayList<>();
         @NonNull final List<IzanamiV2.MissionTarget> mtLIST = new ArrayList<>();
         for (@NonNull final IzanamiV2.MissionUser mu : event.getMissionUserList()) {

@@ -173,7 +173,7 @@ public class IzanamiV2 implements Listener {
                 break;
             }
         }
-        final IzanamiStartEvent izanamiStartEvent = new IzanamiStartEvent(missionUserList, missionTargetList);
+        final IzanamiStartEvent izanamiStartEvent = new IzanamiStartEvent(this.gamePlayer, missionUserList, missionTargetList);
         Bukkit.getPluginManager().callEvent(izanamiStartEvent);
         this.Missions.clear();
         this.TargetMissions.clear();
