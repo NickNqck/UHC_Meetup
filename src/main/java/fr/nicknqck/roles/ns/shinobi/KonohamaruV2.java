@@ -139,7 +139,7 @@ public class KonohamaruV2 extends ShinobiRoles implements Listener {
             if (getInteractType().equals(InteractType.INTERACT)) {
                 final List<Player> playerList = new ArrayList<>(Loc.getNearbyPlayersExcept(player, 25));
                 if (playerList.isEmpty())return false;
-                player.sendMessage("§aNuées Ardentes!");
+                player.sendMessage("§aNuées Ardentes !");
                 for (Player p : playerList) {
                     if (player.canSee(p)) {
                         p.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 20*20, 0, false, false), true);

@@ -147,7 +147,7 @@ public class HotaruV2 extends SlayerRoles {
                                 player.sendMessage("§7Vous venez de réparer la lame de "+gamePlayer.getPlayerName());
                                 player1.sendMessage("§aHotaru §7vient de réparer votre lame");
                             } else {
-                                player.sendMessage("§7"+gamePlayer.getPlayerName()+" ne possède pas de lame vous perdez donc votre capacité");
+                                player.sendMessage("§7"+gamePlayer.getPlayerName()+" ne possède pas de lame, vous perdez donc votre capacité");
                                 setUse(3);
                             }
                         }
@@ -191,7 +191,7 @@ public class HotaruV2 extends SlayerRoles {
                             if (((DemonsSlayersRoles) gamePlayer.getRole()).isHasblade()) {
                                ((DemonsSlayersRoles) gamePlayer.getRole()).setLameincassable(true);
                                player1.sendMessage("§7Votre lame a été rendue incassable par §aHotaru");
-                               player.sendMessage("§7vous venez de rendre incassable la lame de §a"+gamePlayer.getPlayerName());
+                               player.sendMessage("§7Vous venez de rendre incassable la lame de §a"+gamePlayer.getPlayerName());
                             } else {
                                 player.sendMessage("§7Vous venez de rendre incassable la lame d'un joueur qui ne possède pas de lame. §cPauvre con!!");
                             }
