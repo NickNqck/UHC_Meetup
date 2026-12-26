@@ -36,7 +36,7 @@ public class ClaimCommand implements CommandExecutor {
 							if (gameState.countEmptySlots(sender) > 0) {
 								if (item.hasItemMeta()) {
 									if (item.getItemMeta().hasDisplayName()) {
-										role.giveItem(sender, true, item);
+										role.giveItem(sender, false, item);
 										role.toClaim.remove(item);
 										sender.sendMessage("§7Vous avez reçu§r "+item.getItemMeta().getDisplayName());
 									}else {//else du hasDisplayName
